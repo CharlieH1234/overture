@@ -391,7 +391,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   </header>
 
   <nav class="pipeline" role="tablist" aria-label="Pipeline">
-    <button role="tab" data-view="hooks" id="tab-hooks"><span class="step">Library</span><span class="label">Hooks</span><span class="count" data-count="hooks">–</span></button>
+    <button role="tab" data-view="hooks" id="tab-hooks"><span class="step">Library</span><span class="label">Hooks/Images</span><span class="count" data-count="hooks">–</span></button>
     <button role="tab" data-view="ideas" id="tab-ideas"><span class="step">Step 1</span><span class="label">Ideas</span><span class="count" data-count="ideas">–</span></button>
     <button role="tab" data-view="review" id="tab-review"><span class="step">Step 2</span><span class="label">Review</span><span class="count" data-count="review">–</span></button>
     <button role="tab" data-view="scheduled" id="tab-scheduled"><span class="step">Step 3</span><span class="label">Scheduled</span><span class="count" data-count="scheduled">–</span></button>
@@ -469,7 +469,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     const by = s => state.posts.filter(p => p.stage === s).length;
     const ranked = ((state.analysis?.videos?.length ? state.analysis.videos : state.analysis?.posts) || []).filter(r => r.views != null).length;
     const c = { hooks: state.hooks.length, ideas: by('idea'), review: by('review'), scheduled: by('scheduled'), posted: by('posted'), analysis: ranked };
-    document.querySelectorAll('[data-count]').forEach(el => (el.textContent = c[el.dataset.count] + (el.dataset.count === 'hooks' ? ' hooks' : el.dataset.count === 'analysis' ? ' ranked' : ' posts')));
+    document.querySelectorAll('[data-count]').forEach(el => (el.textContent = c[el.dataset.count] + (el.dataset.count === 'hooks' ? ' items' : el.dataset.count === 'analysis' ? ' ranked' : ' posts')));
     document.querySelectorAll('.pipeline button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
   }
 
@@ -515,7 +515,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     const nf = f => state.hooks.filter(h => (f === 'all' || h.hookFormat === f) && (state.cat === 'All' || h.category === state.cat)).length;
     return `
       <div class="toolbar">
-        <input class="search" id="hook-q" type="search" placeholder="Search hooks, sources, evidence…" value="${esc(state.q)}" aria-label="Search hooks">
+        <input class="search" id="hook-q" type="search" placeholder="Search hooks, images, sources, evidence…" value="${esc(state.q)}" aria-label="Search hooks and images">
         <select class="status-filter" id="hook-platform" aria-label="Filter by platform">
           <option value="all">All platforms (${np('all')})</option>
           ${plats.map(p => `<option value="${esc(p)}" ${state.platform === p ? 'selected' : ''}>${esc(p)} (${np(p)})</option>`).join('')}
@@ -544,9 +544,9 @@ button.step:disabled { opacity: 0.35; cursor: default; }
           <div class="version original"><span class="vlabel">Original hook</span><p class="vtext">${esc(h.sourceHook)}</p></div>
           <div class="version edited"><span class="vlabel">Edited hook</span><p class="vtext">${esc(h.text)}</p></div>
         </div>`
-      : `<div class="pair single"><div class="version edited"><span class="vlabel">${h.source === 'Research' ? 'Original hook (proven as posted)' : 'Hook'}</span><p class="vtext">${esc(h.text)}</p></div></div>`;
+      : `<div class="pair single"><div class="version edited"><span class="vlabel">${h.kind === 'image' ? 'Image' : h.source === 'Research' ? 'Original hook (proven as posted)' : 'Hook'}</span><p class="vtext">${esc(h.text)}</p></div></div>`;
     const shot = h.thumb
-      ? `<div class="hthumb-col"><button type="button" class="thumb hthumb" data-hlb="${esc(h.id)}" aria-label="Open the original post's slide 1 larger"><img src="${esc(h.thumb)}" alt="Slide 1 of the original post" loading="lazy"></button>
+      ? `<div class="hthumb-col"><button type="button" class="thumb hthumb" data-hlb="${esc(h.id)}" aria-label="${h.kind === 'image' ? 'Open the image larger' : "Open the original post's slide 1 larger"}"><img src="${esc(h.thumb)}" alt="${h.kind === 'image' ? esc(h.text) : 'Slide 1 of the original post'}" loading="lazy"></button>
          ${h.postUrl ? `<a class="postlink" href="${esc(h.postUrl)}" target="_blank" rel="noopener">Open post</a>` : ''}</div>`
       : `<div class="hthumb-col"><div class="thumb hthumb empty">No post image</div></div>`;
     return `<article class="hook" id="hook-${esc(h.id)}">
@@ -564,7 +564,8 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   const CAT_PERSONA = {};
   const SLOTS = ['07:30', '16:30', '21:00'];
   function addToIdeasBtn(h) {
-    const p = state.posts.find(x => x.hookId === h.id && x.stage !== 'posted');
+    if (h.kind === 'image') return ''; // app assets & other images are references, not hooks to rewrite
+    const p =state.posts.find(x => x.hookId === h.id && x.stage !== 'posted');
     if (p) return `<span class="k" style="font-size:12px">In ${esc(p.stage === 'idea' ? 'Ideas' : p.stage)} as ${esc(p.ref || p.id)}</span>`;
     return `<button class="btn primary" type="button" data-add-idea="${esc(h.id)}" ${state.canWrite && !state.busy[h.id] ? '' : 'disabled'} title="Adds this hook to Ideas in the next free slot and asks Claude to rewrite it for Overture">Add: Ideas</button>`;
   }
@@ -1143,7 +1144,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     else if ('cancelField' in t.dataset) { state.editing = null; render(); }
     else if (t.dataset.tt) openTT(t.dataset.tt);
     else if (t.dataset.lb) openLightbox(t.dataset.lb, +t.dataset.i);
-    else if (t.dataset.hlb) { const h = hookById(t.dataset.hlb); openLb([h.thumb], 0, 'Slide 1 of the original post: ' + h.text, () => `Original post · ${h.evidence || h.category}`); }
+    else if (t.dataset.hlb) { const h = hookById(t.dataset.hlb); openLb([h.thumb], 0, (h.kind === 'image' ? '' : 'Slide 1 of the original post: ') + h.text, () => h.kind === 'image' ? (h.category || 'Image') : `Original post · ${h.evidence || h.category}`); }
     else if (t.dataset.addIdea) await addHookToIdeas(t.dataset.addIdea, t);
     else if (t.dataset.checkViews) {
       const p = state.posts.find(x => x.id === t.dataset.checkViews); const ch = chanOf(p);
