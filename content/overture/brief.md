@@ -20,11 +20,19 @@ Never edit it by hand.
   disclosure set to "Your brand". If Postiz can't set it, note that in
   `schedule.md` so Charlie sets it in the app.
 - **No fake first-person use.** An invented persona never claims to use the app
-  in the first person. Rewrite those hooks as POV or in the brand's voice.
+  in the first person in a hook, slide or caption body. Rewrite those as POV or
+  in the brand's voice. The one exception is the fixed app line on the closing
+  slide and under the caption tagline ("I use 'Overture classical alarm' app…"),
+  which Charlie chose for every account on 4 Dec; it relies on each bio saying
+  the account is Overture's.
   "Someone showed me", "I tried 10 alarm apps", "downloaded this by mistake" and
   "saved my sanity" style hooks are out unless they're true and come from a real
   person who is disclosed.
-- **One slideshow, one account.** Never post the same slideshow on two accounts.
+- **Hook tests across accounts.** The same images may go to several accounts
+  only as a hook test (a "Test with another persona" group): each post has its
+  own hook, its own piece from the catalogue, its own caption and title, and
+  goes out a few hours apart from the others. Otherwise never post the same
+  slideshow on two accounts. (Charlie, 4 Dec.)
 - **Student account:** university settings only, never GCSE, A-level or school
   content.
 - **Parent account:** no children's faces, real or AI-generated.

@@ -101,6 +101,20 @@ button, input, select, textarea { font: inherit; color: inherit; }
   .acc-persona-head { flex-direction: column; }
 }
 
+/* Accounts on posts: the persona picker & hook-test groups (same photos, a different hook, piece & caption per account) */
+.acct-row { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 8px; margin-bottom: 8px; }
+.acct-row .k { font-size: 12px; }
+.acct-row .rstate { flex-basis: 100%; text-align: left; }
+.acct-chip { border: 1px solid var(--line); background: var(--surface); border-radius: 999px; padding: 4px 12px; font-size: 13px; cursor: pointer; }
+.acct-chip:hover:not(:disabled) { border-color: var(--muted); }
+.acct-chip[aria-pressed="true"] { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
+.acct-chip:disabled { opacity: .45; cursor: not-allowed; }
+.acct-tag, .grp-tag { display: inline-block; font: 600 11px var(--sans); border-radius: 999px; padding: 2px 8px; white-space: nowrap; justify-self: start; }
+.acct-tag { color: var(--info); background: var(--info-soft); }
+.grp-tag { color: var(--good); background: var(--good-soft); }
+.variant-box { grid-column: 1 / -1; border: 1px dashed var(--line); border-radius: 8px; padding: 10px 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+.variant-note { flex-basis: 100%; font-size: 12px; color: var(--muted); }
+
 .notice { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; color: var(--muted); }
 .notice.warn { background: var(--warn-soft); border-color: transparent; color: var(--ink); }
 .notice.bad { background: var(--bad-soft); border-color: transparent; color: var(--ink); }
@@ -462,7 +476,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
 <dialog id="promptdlg" class="pdlg" aria-labelledby="pd-title"></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
 <!-- ACCOUNTS DATA: a copy of content/overture/accounts/accounts.json. Update it whenever that file changes. -->
-<script type="application/json" id="accounts-data">[{"account":"Overture.alarm.app","label":"Main account","handle":"overture.alarm.app","postiz_integration_id":"cmwf7nvfk014kms076xqd8f1m","image":"images/main.jpg","image_source":"https://images.unsplash.com/photo-1758522489184-f90ee8dd0c92?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-holding-coffee-cup-and-looking-at-phone-in-kitchen-hDUilxsdPe0","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"Everyone; radio-loyal professional 25–40 first","job":"Keep my classical radio, lose the box by the bed.","energy":"All","pieces":"Whole catalogue","formats":"App demos, music-mood series, lists, founder story, tests of new formats","persona":{"persona":"No single persona","age":"","role":"The brand, speaking to everyone the app is for","headline":"Shows what Overture is and does, and tests formats before the persona accounts pick them up.","about":"Leads with the primary ICP: a UK professional, 25–40, who wakes or commutes to classical radio and wants it without the box by the bed. Also speaks to lapsed listeners, dark-mornings risers and sensitive wakers.","morning":"","job":"Keep my classical radio, lose the box by the bed. Wake me without the jolt.","frustrations":"The iPhone beep; getting up at 6:30 in the dark; a radio habit that doesn't travel.","tiktok":"Music-mood series, lists with the app as one tip, two-movement demos with real screenshots, the founder story, festive and seasonal posts.","stops":"A piece they recognise; a real problem with iPhone alarms solved in one slide.","objections":"I can already set a song as my alarm. Why pay for an alarm app?","fit":"The only account that shows the full product: a piece wakes you, then one tap to Classic FM, BBC Radio 3 or Magic Classical. Timers that end in music.","voice":"Premium, warm, brief, a little witty. British spelling, no exclamation marks.","hook":"iPhone alarms can't play the radio. So we built this."}},{"account":"classical.music823","label":"Violinist, 28","handle":"classical.music823","postiz_integration_id":null,"image":"images/violinist.jpg","image_source":null,"image_page":null,"image_credit":"Painting you supplied","who":"Classical lovers 25–40: players, concert and ballet-goers, romantic aesthetes","job":"Make my morning beautiful, and make me laugh about music.","energy":"Playful, beautiful","pieces":"Clair de Lune, Moonlight Sonata, The Swan, Nutcracker pieces, The Marriage of Figaro","formats":"Musical jokes, “what to listen for”, ballet moments, tier lists","persona":{"persona":"Clara","age":"28","role":"Freelance violinist, London","headline":"Plays for a living and wants her mornings to be as beautiful as the music, with a laugh along the way.","about":"Plays in freelance orchestras and teaches violin in the afternoons. Loves the ballet, candlelit concerts and old concert halls, and has a dry sense of humour about musician life.","morning":"Late concerts mean late nights. The phone's default alarm is the first ugly sound of her day, and it grates on a trained ear.","job":"Make my morning beautiful, and make me laugh about the thing I love.","frustrations":"Classical music sold as background noise; alarms that sound like a smoke detector; content that gets the music wrong.","tiktok":"Musician humour, ballet and concert-hall aesthetics, practice-room clips. Saves pieces she wants to learn; sends jokes to her section's group chat.","stops":"A joke only players get; a piece she loves, used well; candlelight, old rooms and good light.","objections":"I could set my own recording as an alarm.","fit":"A piece she loves wakes her gently (Clair de Lune, The Swan), then one tap to BBC Radio 3. The Nutcracker pieces in December.","voice":"Playful, knowing, romantic: talks about music like a player. If Clara isn't a real, disclosed person, the bio says the account is Overture's and she never claims to use the app.","hook":"If Beethoven had an alarm, it would knock four times"}},{"account":"Student","label":"overture.study, TBC","handle":"overture.study (TBC)","postiz_integration_id":null,"image":"images/student.jpg","image_source":"https://images.unsplash.com/photo-1604933762021-54a5858c9832?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4","image_credit":"Photo: Daniel Thomas / Unsplash","who":"University students, 18–24, revising","job":"Wake me calm and get me into study mode.","energy":"Calm, then focused","pieces":"Prelude in C Major, Gymnopédie No. 1, Arabesque No. 1; Symphony No. 5 for exam day","formats":"Study mornings, calm day vs exam day, study timers, dark academia","persona":{"persona":"Maya","age":"20","role":"Second-year English student at a UK university","headline":"Wants to wake calm and get straight into study mode, not lose the first hour of a revision day.","about":"Lives in a shared house, works a weekend café shift and revises in the library with headphones on. Likes candles, notebooks and the 'romanticise studying' look.","morning":"Snoozes a harsh alarm three times, then scrolls in bed and starts the day already behind and on edge.","job":"Wake me calm and get me into study mode.","frustrations":"Alarms that make her jump; mornings lost to her phone; feeling behind before she's started.","tiktok":"StudyTok, study-with-me, dark academia, revision tips. Saves routines and revision methods to try.","stops":"A desk at 6:30 with a lamp on; exam-day energy; a routine she could copy tomorrow.","objections":"Money is tight and she's wary of subscriptions. She'll start the free trial, so the first morning has to land.","fit":"Gymnopédie No. 1 or Prelude in C Major to wake; a focus timer that ends in Bach; Symphony No. 5 on exam day.","voice":"Gentle, lower-case, 'you' and POV. Calm, never preachy. Feelings only: no claims about the nervous system.","hook":"Revision day: Satie. Exam day: Beethoven."}},{"account":"Parent","label":"overture.mornings, TBC","handle":"overture.mornings (TBC)","postiz_integration_id":null,"image":"images/parent.jpg","image_source":"https://images.unsplash.com/photo-1545386673-7723f55e5490?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-holding-teacup-while-standing-near-window-inside-room-during-daytime-3LbpZo8MG8A","image_credit":"Photo: Daiga Ellaby / Unsplash","who":"Working mums 30–40, children at primary school","job":"Give me a calm minute before the chaos.","energy":"Calm, then playful","pieces":"Gymnopédie No. 1, The Swan, Clair de Lune; Flight of the Bumblebee and March (Nutcracker) for timers","formats":"The calm minute, school-run timers, dark-morning lists","persona":{"persona":"Sophie","age":"35","role":"Part-time marketing manager, mum of two (5 and 7)","headline":"Wants five calm minutes to herself before the school run takes over.","about":"Works three days a week, partly from home. Two children at the local primary; her partner leaves early, so the school run is hers.","morning":"Up at 6:30 before the kids. By 7:15 it's lunchboxes, lost shoes and shouting up the stairs, and the alarm started the stress before her feet hit the floor.","job":"Give me a calm minute before the chaos.","frustrations":"No moment to herself; nagging the kids to get dressed; starting work already frazzled.","tiktok":"Momtok, slow mornings, 'opening shift' routines, home organisation. Saves hacks; sends the funny ones to her partner and friends.","stops":"A realistic morning, not a perfect one; a trick that gets kids out of the door; a quiet kitchen at dawn.","objections":"Do I really need another app? Is an alarm worth paying for?","fit":"The Swan or Clair de Lune for her own wake-up; a shoes-on timer that ends in Flight of the Bumblebee; carols until Christmas.","voice":"Warm, honest, funny about the chaos. 'You' and POV. No children's faces in any image.","hook":"Five calm minutes before the school run"}},{"account":"Gym","label":"overture.loud, TBC","handle":"overture.loud (TBC)","postiz_integration_id":null,"image":"images/gym.jpg","image_source":"https://images.unsplash.com/photo-1641337221253-fdc7237f6b61?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/a-man-holding-a-dumbbell-in-a-gym-k47w6BeapCs","image_credit":"Photo: Luke Witter / Unsplash","who":"Men 18–25 who train early","job":"Get me out of bed and into the gym.","energy":"Maximum drama","pieces":"Ride of the Valkyries, Symphony No. 5, Flight of the Bumblebee, Pomp and Circumstance","formats":"Tier lists, “classical is for bedtime, they said”, 5:30 POV, rest timers","persona":{"persona":"Josh","age":"22","role":"Graduate trainee who trains before work","headline":"Wants a reason to get out of bed at 5:30 and into the gym, and to feel unstoppable doing it.","about":"Shares a flat with mates, trains five or six mornings a week and follows discipline and gym creators. Thinks of classical music as posh or for sleeping.","morning":"Sets three alarms, snoozes all of them, misses the session and feels rubbish all day.","job":"Get me out of bed and into the gym.","frustrations":"Snoozing; losing momentum; alarms he has learnt to sleep through.","tiktok":"Gym, discipline and 5am content, motivation edits. Shares memes to group chats and argues in the comments.","stops":"Big, dramatic music; a challenge; a ranking he wants to argue with.","objections":"Classical is for old people. Why pay when the phone already has alarms?","fit":"Ride of the Valkyries or Symphony No. 5 at 5:30; a rest timer that ends in Beethoven.","voice":"Short, punchy, deadpan; capitals for emphasis, no exclamation marks. No claims about performance.","hook":"Classical is for bedtime, they said"}},{"account":"Traveller","label":"overture.travels, TBC","handle":"overture.travels (TBC)","postiz_integration_id":null,"image":"images/traveller.jpg","image_source":"https://images.unsplash.com/photo-1787724779240-9621e9317207?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-working-on-laptop-in-hotel-0EWGEaMD_Gw","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"30–45 work travellers with a radio habit at home","job":"My usual wake-up, wherever I sleep.","energy":"Calm, steady","pieces":"Morning Mood, Prelude in C Major, Minuet for String Quartet, Rosamunde Quartet","formats":"Founder-led stories, hotel-room POV, carry-on lists, “same piece, different city”","persona":{"persona":"James","age":"36","role":"Consultant who travels for work most weeks","headline":"Wants the same calm wake-up in every hotel room that his radio alarm gives him at home.","about":"Lives outside London and is away two or three nights most weeks, often abroad. At home a clock radio wakes him to Classic FM.","morning":"On the road it's the phone's beep, a strange room and a 6am taxi, so he starts the day on edge rather than on his own terms.","job":"My usual wake-up, wherever I sleep.","frustrations":"Hotel alarm clocks he can't work; jet-lagged starts; losing his routine away from home.","tiktok":"Business-travel tips, carry-on packing lists, hotel and lounge content. Saves packing lists.","stops":"A hotel window at dawn; a packing list he can steal; a calm, competent tone.","objections":"Does it work abroad, and without hotel wifi?","fit":"His piece wakes him from the phone, then one tap to live classical radio. Confirm which stations stream abroad before posting about it.","voice":"Founder-led and true: you, telling your own story. Calm, dry, a little witty.","hook":"Hotel room, same wake-up"}}]</script>
+<script type="application/json" id="accounts-data">[{"account":"Overture.alarm.app","label":"Main account","handle":"overture.alarm.app","postiz_integration_id":"cmwf7nvfk014kms076xqd8f1m","image":"images/main.jpg","image_source":"https://images.unsplash.com/photo-1758522489184-f90ee8dd0c92?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-holding-coffee-cup-and-looking-at-phone-in-kitchen-hDUilxsdPe0","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"Everyone; radio-loyal professional 25–40 first","job":"Keep my classical radio, lose the box by the bed.","energy":"All","pieces":"Whole catalogue","formats":"App demos, music-mood series, lists, founder story, tests of new formats","persona":{"persona":"No single persona","age":"","role":"The brand, speaking to everyone the app is for","headline":"Shows what Overture is and does, and tests formats before the persona accounts pick them up.","about":"Leads with the primary ICP: a UK professional, 25–40, who wakes or commutes to classical radio and wants it without the box by the bed. Also speaks to lapsed listeners, dark-mornings risers and sensitive wakers.","morning":"","job":"Keep my classical radio, lose the box by the bed. Wake me without the jolt.","frustrations":"The iPhone beep; getting up at 6:30 in the dark; a radio habit that doesn't travel.","tiktok":"Music-mood series, lists with the app as one tip, two-movement demos with real screenshots, the founder story, festive and seasonal posts.","stops":"A piece they recognise; a real problem with iPhone alarms solved in one slide.","objections":"I can already set a song as my alarm. Why pay for an alarm app?","fit":"The only account that shows the full product: a piece wakes you, then one tap to Classic FM, BBC Radio 3 or Magic Classical. Timers that end in music.","voice":"Premium, warm, brief, a little witty. British spelling, no exclamation marks.","hook":"iPhone alarms can't play the radio. So we built this."}},{"account":"classical.music823","label":"Violinist, 28","handle":"classical.music823","postiz_integration_id":"cmx7t042n0jj8nr0884z3wqr0","image":"images/violinist.jpg","image_source":null,"image_page":null,"image_credit":"Painting you supplied","who":"Classical lovers 25–40: players, concert and ballet-goers, romantic aesthetes","job":"Make my morning beautiful, and make me laugh about music.","energy":"Playful, beautiful","pieces":"Clair de Lune, Moonlight Sonata, The Swan, Nutcracker pieces, The Marriage of Figaro","formats":"Musical jokes, “what to listen for”, ballet moments, tier lists","persona":{"persona":"Clara","age":"28","role":"Freelance violinist, London","headline":"Plays for a living and wants her mornings to be as beautiful as the music, with a laugh along the way.","about":"Plays in freelance orchestras and teaches violin in the afternoons. Loves the ballet, candlelit concerts and old concert halls, and has a dry sense of humour about musician life.","morning":"Late concerts mean late nights. The phone's default alarm is the first ugly sound of her day, and it grates on a trained ear.","job":"Make my morning beautiful, and make me laugh about the thing I love.","frustrations":"Classical music sold as background noise; alarms that sound like a smoke detector; content that gets the music wrong.","tiktok":"Musician humour, ballet and concert-hall aesthetics, practice-room clips. Saves pieces she wants to learn; sends jokes to her section's group chat.","stops":"A joke only players get; a piece she loves, used well; candlelight, old rooms and good light.","objections":"I could set my own recording as an alarm.","fit":"A piece she loves wakes her gently (Clair de Lune, The Swan), then one tap to BBC Radio 3. The Nutcracker pieces in December.","voice":"Playful, knowing, romantic: talks about music like a player. If Clara isn't a real, disclosed person, the bio says the account is Overture's and she never claims to use the app.","hook":"If Beethoven had an alarm, it would knock four times"}},{"account":"charlie.studytok","label":"Student, 20","handle":"charlie.studytok","postiz_integration_id":"cmuuabucj0aj9l60y8ok5brsq","image":"images/student.jpg","image_source":"https://images.unsplash.com/photo-1604933762021-54a5858c9832?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4","image_credit":"Photo: Daniel Thomas / Unsplash","who":"University students, 18–24, revising","job":"Wake me calm and get me into study mode.","energy":"Calm, then focused","pieces":"Prelude in C Major, Gymnopédie No. 1, Arabesque No. 1; Symphony No. 5 for exam day","formats":"Study mornings, calm day vs exam day, study timers, dark academia","persona":{"persona":"Maya","age":"20","role":"Second-year English student at a UK university","headline":"Wants to wake calm and get straight into study mode, not lose the first hour of a revision day.","about":"Lives in a shared house, works a weekend café shift and revises in the library with headphones on. Likes candles, notebooks and the 'romanticise studying' look.","morning":"Snoozes a harsh alarm three times, then scrolls in bed and starts the day already behind and on edge.","job":"Wake me calm and get me into study mode.","frustrations":"Alarms that make her jump; mornings lost to her phone; feeling behind before she's started.","tiktok":"StudyTok, study-with-me, dark academia, revision tips. Saves routines and revision methods to try.","stops":"A desk at 6:30 with a lamp on; exam-day energy; a routine she could copy tomorrow.","objections":"Money is tight and she's wary of subscriptions. She'll start the free trial, so the first morning has to land.","fit":"Gymnopédie No. 1 or Prelude in C Major to wake; a focus timer that ends in Bach; Symphony No. 5 on exam day.","voice":"Gentle, lower-case, 'you' and POV. Calm, never preachy. Feelings only: no claims about the nervous system.","hook":"Revision day: Satie. Exam day: Beethoven."}},{"account":"Parent","label":"overture.mornings, TBC","handle":"overture.mornings (TBC)","postiz_integration_id":null,"image":"images/parent.jpg","image_source":"https://images.unsplash.com/photo-1545386673-7723f55e5490?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-holding-teacup-while-standing-near-window-inside-room-during-daytime-3LbpZo8MG8A","image_credit":"Photo: Daiga Ellaby / Unsplash","who":"Working mums 30–40, children at primary school","job":"Give me a calm minute before the chaos.","energy":"Calm, then playful","pieces":"Gymnopédie No. 1, The Swan, Clair de Lune; Flight of the Bumblebee and March (Nutcracker) for timers","formats":"The calm minute, school-run timers, dark-morning lists","persona":{"persona":"Sophie","age":"35","role":"Part-time marketing manager, mum of two (5 and 7)","headline":"Wants five calm minutes to herself before the school run takes over.","about":"Works three days a week, partly from home. Two children at the local primary; her partner leaves early, so the school run is hers.","morning":"Up at 6:30 before the kids. By 7:15 it's lunchboxes, lost shoes and shouting up the stairs, and the alarm started the stress before her feet hit the floor.","job":"Give me a calm minute before the chaos.","frustrations":"No moment to herself; nagging the kids to get dressed; starting work already frazzled.","tiktok":"Momtok, slow mornings, 'opening shift' routines, home organisation. Saves hacks; sends the funny ones to her partner and friends.","stops":"A realistic morning, not a perfect one; a trick that gets kids out of the door; a quiet kitchen at dawn.","objections":"Do I really need another app? Is an alarm worth paying for?","fit":"The Swan or Clair de Lune for her own wake-up; a shoes-on timer that ends in Flight of the Bumblebee; carols until Christmas.","voice":"Warm, honest, funny about the chaos. 'You' and POV. No children's faces in any image.","hook":"Five calm minutes before the school run"}},{"account":"Gym","label":"overture.loud, TBC","handle":"overture.loud (TBC)","postiz_integration_id":null,"image":"images/gym.jpg","image_source":"https://images.unsplash.com/photo-1641337221253-fdc7237f6b61?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/a-man-holding-a-dumbbell-in-a-gym-k47w6BeapCs","image_credit":"Photo: Luke Witter / Unsplash","who":"Men 18–25 who train early","job":"Get me out of bed and into the gym.","energy":"Maximum drama","pieces":"Ride of the Valkyries, Symphony No. 5, Flight of the Bumblebee, Pomp and Circumstance","formats":"Tier lists, “classical is for bedtime, they said”, 5:30 POV, rest timers","persona":{"persona":"Josh","age":"22","role":"Graduate trainee who trains before work","headline":"Wants a reason to get out of bed at 5:30 and into the gym, and to feel unstoppable doing it.","about":"Shares a flat with mates, trains five or six mornings a week and follows discipline and gym creators. Thinks of classical music as posh or for sleeping.","morning":"Sets three alarms, snoozes all of them, misses the session and feels rubbish all day.","job":"Get me out of bed and into the gym.","frustrations":"Snoozing; losing momentum; alarms he has learnt to sleep through.","tiktok":"Gym, discipline and 5am content, motivation edits. Shares memes to group chats and argues in the comments.","stops":"Big, dramatic music; a challenge; a ranking he wants to argue with.","objections":"Classical is for old people. Why pay when the phone already has alarms?","fit":"Ride of the Valkyries or Symphony No. 5 at 5:30; a rest timer that ends in Beethoven.","voice":"Short, punchy, deadpan; capitals for emphasis, no exclamation marks. No claims about performance.","hook":"Classical is for bedtime, they said"}},{"account":"Traveller","label":"overture.travels, TBC","handle":"overture.travels (TBC)","postiz_integration_id":null,"image":"images/traveller.jpg","image_source":"https://images.unsplash.com/photo-1787724779240-9621e9317207?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-working-on-laptop-in-hotel-0EWGEaMD_Gw","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"30–45 work travellers with a radio habit at home","job":"My usual wake-up, wherever I sleep.","energy":"Calm, steady","pieces":"Morning Mood, Prelude in C Major, Minuet for String Quartet, Rosamunde Quartet","formats":"Founder-led stories, hotel-room POV, carry-on lists, “same piece, different city”","persona":{"persona":"James","age":"36","role":"Consultant who travels for work most weeks","headline":"Wants the same calm wake-up in every hotel room that his radio alarm gives him at home.","about":"Lives outside London and is away two or three nights most weeks, often abroad. At home a clock radio wakes him to Classic FM.","morning":"On the road it's the phone's beep, a strange room and a 6am taxi, so he starts the day on edge rather than on his own terms.","job":"My usual wake-up, wherever I sleep.","frustrations":"Hotel alarm clocks he can't work; jet-lagged starts; losing his routine away from home.","tiktok":"Business-travel tips, carry-on packing lists, hotel and lounge content. Saves packing lists.","stops":"A hotel window at dawn; a packing list he can steal; a calm, competent tone.","objections":"Does it work abroad, and without hotel wifi?","fit":"His piece wakes him from the phone, then one tap to live classical radio. Confirm which stations stream abroad before posting about it.","voice":"Founder-led and true: you, telling your own story. Calm, dry, a little witty.","hook":"Hotel room, same wake-up"}}]</script>
 
 <script>
 (() => {
@@ -551,6 +565,16 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   const ACCOUNTS = (() => { try { return JSON.parse(document.getElementById('accounts-data').textContent) || []; } catch (e) { return []; } })();
   const ACC_FIELDS = [['about', 'Who they are'], ['morning', 'Mornings now'], ['job', 'The job, in their words'], ['frustrations', 'Frustrations'], ['tiktok', 'On TikTok'], ['stops', 'What stops their scroll'], ['objections', 'Objections to paying'], ['fit', 'Where Overture fits'], ['voice', 'Account voice'], ['hook', 'Hook to test first', 'acc-serif']];
   const accText = v => (v == null ? '' : String(v).trim());
+  // Accounts a post can be designed for & posted to: only those connected in Postiz
+  const LIVE = () => ACCOUNTS.filter(a => accText(a.postiz_integration_id));
+  const accOf = p => (p && p.account && ACCOUNTS.find(a => a.handle === p.account)) || null;
+  const accShort = a => accText(a?.label).replace(/,.*$/, '') || accText(a?.account);
+  const chanOfAcc = a => a && accText(a.postiz_integration_id) ? (CHANNELS.find(c => c.id === a.postiz_integration_id) || { key: a.handle, label: 'Approve', name: a.account, id: a.postiz_integration_id, handle: '@' + a.handle }) : null;
+  const groupMembers = g => state.posts.filter(x => x.variantGroup === g);
+  // Added to every request to Claude about a post that has an account
+  const accNote = p => { const a = accOf(p); return a ? ` Design it for the ${a.account} account (@${a.handle}, persona ${accText(a.persona?.persona)}): its voice, pieces & formats in content/overture/accounts/accounts.json.` : ''; };
+  const accTag = p => { const a = accOf(p); return a ? `<span class="acct-tag" title="@${esc(a.handle)}">${esc(accShort(a))}</span>` : ''; };
+  const grpTag = p => p.variantGroup ? `<span class="grp-tag" title="Hook test: the same photos with a different hook, piece & caption on each account">${esc(p.variantGroupRef || 'Test')} · ${groupMembers(p.variantGroup).length} hooks</span>` : '';
   const accImg = (a, cls) => accText(a.image)
     ? `<img class="acc-img ${cls}" data-acc-img src="accounts/${esc(a.image)}" alt="Persona image for ${esc(a.account)}" loading="lazy">`
     : `<div class="acc-img ${cls} missing">Image to come</div>`;
@@ -569,7 +593,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
       const job = accText(a.job), energy = accText(a.energy), credit = accText(a.image_credit);
       return `<tr>
         <td class="c-photo" data-label="Persona">${accImg(a, '')}${credit ? `<span class="acc-credit">${esc(credit)}</span>` : ''}</td>
-        <td data-label="Account"><strong>${esc(accText(a.account))}</strong>${sub}</td>
+        <td data-label="Account"><strong>${esc(accText(a.account))}</strong>${sub}<span class="acc-sub">${accText(a.postiz_integration_id) ? 'Connected in Postiz' : 'Not connected yet'}</span></td>
         <td data-label="Who it’s for">${esc(accText(a.who))}</td>
         <td data-label="Job, in their words">${job ? `<span class="acc-serif">“${esc(job)}”</span>` : ''}</td>
         <td data-label="Energy">${energy ? `<span class="acc-pill">${esc(energy)}</span>` : ''}</td>
@@ -811,7 +835,10 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   }
 
   function renderStage(stage) {
-    const posts = state.posts.filter(p => p.stage === stage).sort((a, b) => (a.date + a.time).localeCompare(b.date + b.time));
+    // Posts in one hook test sit together, in time order, at their first post's slot
+    const rootTime = p => (p.variantGroup && state.posts.find(x => x.id === p.variantGroup)?.time) || p.time;
+    const sortKey = p => p.date + rootTime(p) + (p.variantGroup || p.id) + p.time;
+    const posts = state.posts.filter(p => p.stage === stage).sort((a, b) => sortKey(a).localeCompare(sortKey(b)));
     if (!posts.length) {
       return `<div class="empty-state">${stage === 'idea' ? 'No ideas waiting. Approved ideas move to Review.' : 'Nothing to review. Use "Approve 1" on an idea to move it here.'}</div>`;
     }
@@ -878,6 +905,76 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     toast(field === 'title' ? 'Title saved' : 'Headline saved');
   }
 
+  // "Design for": which account (persona) the hook, slides & caption are written for
+  function accountRow(p) {
+    const live = LIVE(), a = accOf(p);
+    const others = new Set(p.variantGroup ? groupMembers(p.variantGroup).filter(x => x.id !== p.id).map(x => x.account) : []);
+    const off = ACCOUNTS.length - live.length;
+    const r = p.reimagine?.variant;
+    const vNote = !r ? '' : isStale(r) ? STALE_NOTE : r.status === 'queued' ? 'Waiting for Claude to write this persona\'s hook, piece & caption…' : r.status === 'working' ? (r.detail || 'Claude is writing it…') : r.status === 'error' ? (r.error || 'Failed') : '';
+    return `<div class="acct-row" role="group" aria-label="Account and persona for ${esc(p.ref || '')}"><span class="k">Design for</span>
+      ${live.map(x => { const taken = others.has(x.handle); return `<button type="button" class="acct-chip" data-set-account="${esc(p.id)}" data-acc="${esc(x.handle)}" aria-pressed="${a?.handle === x.handle}" ${state.canWrite && !taken ? '' : 'disabled'} title="${esc(taken ? 'Another post in this hook test already uses this account' : '@' + x.handle + ' · ' + accText(x.persona?.persona))}">${esc(accShort(x))}</button>`; }).join('')}
+      ${a ? '' : '<span class="k">pick one: the hook, slides & caption follow its persona</span>'}${off > 0 ? `<span class="k">· ${off} more account${off === 1 ? '' : 's'} not connected yet</span>` : ''}
+      ${vNote ? `<span class="rstate ${r.status === 'error' || isStale(r) ? 'bad' : ''}">${esc(vNote)}</span>` : ''}</div>`;
+  }
+
+  // "Test with another persona": a new post with the same photos for another account, with its own hook, piece & caption
+  const freeAccounts = p => { const used = new Set((p.variantGroup ? groupMembers(p.variantGroup) : [p]).map(x => x.account).filter(Boolean)); return LIVE().filter(a => !used.has(a.handle)); };
+  function variantBtn(p) {
+    if (!p.slides?.length) return '';
+    const free = freeAccounts(p);
+    return `<button class="btn" type="button" data-variant-open="${esc(p.id)}" aria-expanded="${state.variant === p.id}" ${state.canWrite && free.length && !state.busy[p.id] ? '' : 'disabled'} title="${free.length ? 'The same photos, with a new hook, piece & caption for another account' : 'Every connected account already has a post in this hook test'}">Test with another persona</button>`;
+  }
+  function variantBox(p) {
+    return `<div class="variant-box" role="group" aria-label="New persona version of ${esc(p.ref || '')}"><span class="k">Same photos for</span>
+      ${freeAccounts(p).map(a => `<button type="button" class="btn primary" data-variant-make="${esc(p.id)}" data-acc="${esc(a.handle)}">${esc(accShort(a))} · @${esc(a.handle)}</button>`).join('')}
+      <button type="button" class="btn link" data-variant-cancel>Cancel</button>
+      <span class="variant-note">Claude picks a different piece from the catalogue for that persona, swaps the app screen to match & writes a new hook, slide text, title & caption. It's set a few hours apart from the other posts in the test.</span></div>`;
+  }
+  const toMin = t => { const [h, m] = String(t || '12:00').split(':').map(Number); return (h || 0) * 60 + (m || 0); };
+  const toHHMM = m => `${String(Math.floor(m / 60)).padStart(2, '0')}:${String(m % 60).padStart(2, '0')}`;
+  async function createVariant(srcId, handle, el) {
+    const p = state.posts.find(x => x.id === srcId), a = ACCOUNTS.find(x => x.handle === handle);
+    if (!p || !a || !db) return;
+    const group = p.variantGroup || p.id;
+    const root = state.posts.find(x => x.id === group) || p;
+    const members = state.posts.filter(x => x.variantGroup === group || x.id === group);
+    if (members.some(x => x.account === a.handle)) { toast(`@${a.handle} already has a post in this test`); return; }
+    const groupRef = root.variantGroupRef || 'T-' + String(root.ref || root.id).replace(/^P-/, '');
+    // A few hours from every other post in the test, between 07:00 and 22:30
+    const used = members.map(x => toMin(x.time)), base = toMin(root.time);
+    const slot = [180, -180, 360, -360, 540, -540, 240, -240].map(d => base + d).find(m => m >= 420 && m <= 1350 && used.every(u => Math.abs(u - m) >= 120));
+    const time = toHHMM(slot ?? base);
+    const taken = new Set(state.posts.map(x => x.id));
+    let n = 2, id; do { id = `${group}-v${n++}`; } while (taken.has(id));
+    const num = state.posts.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1;
+    const ref = 'P-' + String(num).padStart(3, '0');
+    const now = new Date().toISOString();
+    // Ping inside the click gesture, before anything re-renders the button it is anchored to
+    const pinged = el ? pingClaude(el, `Overture engine request: persona variant ${ref} (post ${id}) of ${p.ref} (post ${p.id}) for the ${a.account} account (@${a.handle}). Keep the photos; pick a different piece from the catalogue for this persona, swap the app screen to match, then write the hook, slide text, title & caption. Follow the Overture processing-runbook.md (Persona variant).`) : Promise.resolve(false);
+    state.busy[srcId] = true; state.variant = null; if (el) el.disabled = true;
+    try {
+      if (!root.variantGroup) await db.doc('posts/' + root.id).update({ variantGroup: group, variantGroupRef: groupRef });
+      await db.doc('posts/' + id).set({ id, date: root.date, day: root.day, time, num, ref, hookId: p.hookId || null, newHook: null,
+        persona: accText(a.persona?.role) || accShort(a), account: a.handle, variantGroup: group, variantGroupRef: groupRef, variantOf: p.id,
+        cover: '', title: '', caption: '', subject: '', notes: `Persona variant of ${p.ref}: the same photos with a new hook, piece & caption for @${a.handle}.`,
+        style: p.style || null, slides: [...(p.slides || [])], overlays: (p.overlays || []).map(o => ({ ...o })), slidePrompts: p.slidePrompts || null, imageNote: p.imageNote || '',
+        pinterest: [], postizMedia: [], stage: 'idea', blocker: 'Hook, piece & caption not written yet for this persona', locked: {}, createdAt: now,
+        reimagine: { variant: { status: 'queued', requestedAt: now, from: p.id, account: a.handle } } });
+      toast((await pinged) ? `${ref} added for @${a.handle} at ${time}. Claude will write its hook, piece & caption` : `${ref} added. Claude was not notified automatically, so tell Claude "variant ${ref}"`);
+    } catch (e) { toast('Could not create the persona version: ' + (e?.message || e?.code)); }
+    finally { delete state.busy[srcId]; render(); }
+  }
+
+  // Review: one Approve button for the post's account; the old per-channel buttons only for posts without one
+  function approveBtns(p, blockers) {
+    const dis = state.canWrite && !blockers.length && !state.busy[p.id] ? '' : 'disabled';
+    const a = accOf(p), ch = chanOfAcc(a);
+    if (ch) return `<button class="btn primary" type="button" data-approve2="${esc(p.id)}" data-channel="${esc(ch.key)}" ${dis} title="Schedules to @${esc(a.handle)}">${state.busy[p.id] ? 'Queuing…' : `Approve → ${esc(a.account)}`}</button>`;
+    if (!CHANNELS.length) return '<button class="btn primary" type="button" disabled title="Add an Overture TikTok channel to the engine first">Approve – no channel yet</button>';
+    return CHANNELS.map(c => `<button class="btn primary" type="button" data-approve2="${esc(p.id)}" data-channel="${c.key}" ${dis}>${state.busy[p.id] ? 'Queuing…' : `${esc(c.label)} – ${esc(c.name)}`}</button>`).join('');
+  }
+
   function ideaCard(p) {
     const preview = p.caption ? p.caption : [p.subject, p.notes].filter(Boolean).join(' · ');
     const src = sourceHook(p);
@@ -890,12 +987,12 @@ button.step:disabled { opacity: 0.35; cursor: default; }
       : `<section class="side-block orig-block"><div class="cmp-h">Original post</div><div class="cmp-empty">New hook with no original to copy</div></section>`;
     const ex = p.experiment;
     return `<article class="card idea">
-      <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span>${ex ? `<span class="an-hchip" title="${esc(ex.question || '')}">${esc(ex.id)} · ${esc(ex.name)}</span>${ex.format ? `<span class="an-fchip">${esc(ex.format)}</span>` : ''}` : ''}</div>
+      <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}${accTag(p)}${grpTag(p)}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span>${ex ? `<span class="an-hchip" title="${esc(ex.question || '')}">${esc(ex.id)} · ${esc(ex.name)}</span>${ex.format ? `<span class="an-fchip">${esc(ex.format)}</span>` : ''}` : ''}</div>
       <div class="pair-blocks">
         ${origBlock}
         <section class="side-block ours-block"><div class="cmp-h">Our proposal <span class="ref-id">${esc(p.ref || "")}</span></div>
           <div class="side-row">${slideStepper(p)}
-          <div class="side-text">${editable(p, 'cover')}
+          <div class="side-text">${accountRow(p)}${editable(p, 'cover')}
             ${editable(p, 'title')}
             <div class="captionprev">${esc(preview)}</div>
             ${p.style ? `<div class="style-line"><span class="k">Style match:</span> ${esc([p.style.medium, p.style.palette, p.style.text].filter(Boolean).join(' · '))}</div>` : `<div class="style-line missing">No style brief yet: match the original's look, colour and text before building</div>`}
@@ -919,9 +1016,11 @@ button.step:disabled { opacity: 0.35; cursor: default; }
         }).join('')}
         <button class="btn" type="button" data-redo-open="${esc(p.id)}" aria-expanded="${state.redo?.id === p.id}" ${state.canWrite && !state.busy[p.id] ? '' : 'disabled'}>Reimagine with edits</button>
         <button class="btn danger${state.rejectArm === p.id ? ' armed' : ''}" type="button" data-reject="${esc(p.id)}" ${state.canWrite && !state.busy[p.id] ? '' : 'disabled'} title="Removes this post from the week plan. Its hook stays in the library.">${state.rejectArm === p.id ? 'Confirm reject' : 'Reject'}</button>
+        ${variantBtn(p)}
         <button class="btn primary" type="button" data-approve1="${esc(p.id)}" ${state.canWrite && !state.busy[p.id] ? '' : 'disabled'}>Approve 1</button>
       </div>
       ${state.redo?.id === p.id ? redoBox(p) : ''}
+      ${state.variant === p.id ? variantBox(p) : ''}
     </article>`;
   }
 
@@ -943,7 +1042,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     if (!text) { toast('Add a direction first, e.g. "no alarm clock on slide 2"'); view.querySelector('[data-redo-text]')?.focus(); return; }
     const t = view.querySelector(`[data-redo-send="${CSS.escape(p.id)}"]`);
     const what = kind === 'caption' ? 'caption and TikTok title' : kind;
-    const pinged = pingClaude(t, `Overture engine request: reimagine the ${what} of ${p.ref} (post ${p.id}) with these edits from me: "${text.replace(/\s+/g, ' ')}". Follow the Overture processing-runbook.md (Reimagine with edits).${kind === 'caption' ? ' Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.' : kind === 'hook' ? ' If I edited the headline (locked.cover), keep it exactly as saved.' : ''}`);
+    const pinged = pingClaude(t, `Overture engine request: reimagine the ${what} of ${p.ref} (post ${p.id}) with these edits from me: "${text.replace(/\s+/g, ' ')}". Follow the Overture processing-runbook.md (Reimagine with edits).${kind === 'caption' ? ' Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.' : kind === 'hook' ? ' If I edited the headline (locked.cover), keep it exactly as saved.' : ''}${accNote(p)}`);
     state.redo = null;
     await patchPost(p.id, { reimagine: { ...(p.reimagine || {}), [kind]: { status: 'queued', requestedAt: new Date().toISOString(), direction: text } } });
     toast((await pinged) ? `Queued: Claude will reimagine the ${what} with your edits` : `Queued. Claude was not notified automatically, so tell Claude "reimagine ${p.ref} with edits"`);
@@ -1037,9 +1136,10 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     const at = p.scheduleAt || `${p.date}T${p.time}`;
     const res = p.lastError ? `<div class="result bad">${esc(p.lastError)}</div>` : '';
     return `<article class="card review">
-      <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
+      <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}${accTag(p)}${grpTag(p)}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
       <div class="media-col">${thumbs(p)}${videoBox(p)}</div>
       <div class="body">
+        ${accountRow(p)}
         ${hookLine(p)}
         <p class="cover">${esc(p.cover)}</p>
         ${textBox(p)}
@@ -1056,21 +1156,22 @@ button.step:disabled { opacity: 0.35; cursor: default; }
         ${res}
       </div>
       <div class="actions">
-        ${CHANNELS.length ? '' : '<button class="btn primary" type="button" disabled title="Add an Overture TikTok channel to the engine first">Approve 2 – no channel yet</button>'}
-        ${CHANNELS.map(c => `<button class="btn primary" type="button" data-approve2="${esc(p.id)}" data-channel="${c.key}" ${state.canWrite && !blockers.length && !state.busy[p.id] ? '' : 'disabled'}>${state.busy[p.id] ? 'Queuing…' : `${esc(c.label)} – ${esc(c.name)}`}</button>`).join('')}
+        ${variantBtn(p)}
+        ${approveBtns(p, blockers)}
         <button class="btn link" type="button" data-back="${esc(p.id)}" ${state.canWrite ? '' : 'disabled'}>Back to ideas</button>
       </div>
+      ${state.variant === p.id ? variantBox(p) : ''}
     </article>`;
   }
 
   function renderScheduled() {
     const posts = state.posts.filter(p => p.stage === 'scheduled').sort((a, b) => String(a.schedule?.at).localeCompare(String(b.schedule?.at)));
-    if (!posts.length) return `<div class="empty-state">Nothing scheduled yet. Posts land here after an Approve button (2, 3 or 4).</div>`;
+    if (!posts.length) return `<div class="empty-state">Nothing scheduled yet. Posts land here after Approve on the Review tab.</div>`;
     return `<div class="cards">${posts.map(p => {
       const s = p.schedule || {};
       const when = s.at ? new Date(s.at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
       return `<article class="card">
-        <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
+        <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}${accTag(p)}${grpTag(p)}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
         ${thumbs(p)}
         <div class="body"><p class="cover">${esc(p.title || p.cover)}</p>
           <div class="sched-state">${esc(when)}</div>
@@ -1105,7 +1206,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
       const s = p.schedule || {};
       const fmt = d => new Date(d).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
       return `<article class="card">
-        <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
+        <div class="when"><span class="time">${esc(p.time)}</span>${p.ref ? `<span class="ref-id">${esc(p.ref)}</span>` : ""}${accTag(p)}${grpTag(p)}<span class="persona">${esc(PERSONA_SHORT[p.persona] || p.persona)}</span></div>
         ${thumbs(p)}
         <div class="body"><p class="cover">${esc(p.title || p.cover)}</p>
           <div class="sched-state">${p.postedAt ? `Marked posted ${esc(fmt(p.postedAt))}` : ''}${s.at ? ` · scheduled for ${esc(fmt(s.at))}` : ''}</div>
@@ -1179,6 +1280,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
         ${tile('Views', ch.views, ch.days ? `last ${ch.days} days` : '')}${tile('Likes', ch.likes, ch.days ? `last ${ch.days} days` : '')}${tile('Comments', ch.comments, ch.days ? `last ${ch.days} days` : '')}
       </div>
       ${a.note ? `<p class="an-note">${esc(a.note)}</p>` : ''}
+      ${hookTests()}
       ${formatTable}
       <div class="an-bar"><label for="an-sort">Rank by</label>
         <select id="an-sort">${RANK_BY.map(([k, l]) => `<option value="${k}" ${k === by ? 'selected' : ''}>${l}</option>`).join('')}</select>
@@ -1190,6 +1292,26 @@ button.step:disabled { opacity: 0.35; cursor: default; }
         <p class="k">${a.videos?.length ? 'Their views come from your screenshots. ' : ''}Postiz can't read their likes & comments yet: open each one in Postiz, go to its statistics & link it to the TikTok video, then check again.</p>
         <ul>${unlinked.map(r => { const p = state.posts.find(x => x.id === r.postId) || {}; return `<li><span class="ref-id">${esc(r.ref || p.ref || '')}</span> ${esc(p.cover || r.hook || '')}${r.previewUrl ? ` · <a href="${esc(r.previewUrl)}" target="_blank" rel="noopener">open in Postiz</a>` : ''}</li>`; }).join('')}</ul></details>` : ''}
     </section>`;
+  }
+  // Hook tests: the same photos on several accounts, compared side by side. Views come from "Check views" (p.stats).
+  function hookTests() {
+    const groups = {};
+    state.posts.filter(p => p.variantGroup).forEach(p => (groups[p.variantGroup] = groups[p.variantGroup] || []).push(p));
+    const list = Object.values(groups).filter(L => L.length > 1);
+    if (!list.length) return '';
+    // Each account's usual views (median of its posts with views), so a bigger account doesn't win on size alone
+    const acctKey = p => p.account || p.schedule?.integrationId || 'other';
+    const byAcct = {};
+    state.posts.filter(p => p.stats?.views != null).forEach(p => (byAcct[acctKey(p)] = byAcct[acctKey(p)] || []).push(p.stats.views));
+    const median = L => { const v = [...L].sort((x, y) => x - y), m = v.length >> 1; return v.length % 2 ? v[m] : (v[m - 1] + v[m]) / 2; };
+    const usual = p => { const L = byAcct[acctKey(p)]; return L && L.length >= 3 ? median(L) : null; };
+    return `<div class="an-fmt"><h3>Hook tests</h3>
+      <p class="k an-small">The same photos with a different hook, piece & caption on each account. Accounts differ in size, so "vs usual" compares each post with its account's median views (shown once the account has 3 posts with views). One test is a hint, not proof: look for a pattern across several.</p>
+      ${list.map(L => { L.sort((x, y) => String(x.time).localeCompare(String(y.time)));
+        return `<div class="an-fmt-scroll"><table><caption class="k" style="text-align:left;padding:4px 0">${esc(L[0].variantGroupRef || 'Hook test')}</caption>
+        <thead><tr><th scope="col">Post</th><th scope="col">Account</th><th scope="col">Hook</th><th scope="col">Piece</th><th scope="col">Views</th><th scope="col">Likes</th><th scope="col">Saves</th><th scope="col">Saves / view</th><th scope="col">vs usual</th></tr></thead>
+        <tbody>${L.map(p => { const s = p.stats || {}, a = accOf(p), u = usual(p);
+          return `<tr><th scope="row"><span class="ref-id">${esc(p.ref || '')}</span></th><td>${a ? '@' + esc(a.handle) : esc(p.schedule?.channel || '—')}</td><td>${esc(p.cover || '')}</td><td>${esc(p.subject || '')}</td><td>${fmtN(s.views)}</td><td>${fmtN(s.likes)}</td><td>${fmtN(s.saves)}</td><td>${s.views && s.saves != null ? (s.saves / s.views * 100).toFixed(1) + '%' : '—'}</td><td>${u && s.views != null ? (s.views / u).toFixed(1) + '×' : '—'}</td></tr>`; }).join('')}</tbody></table></div>`; }).join('')}</div>`;
   }
   async function requestAnalysis(el) {
     const pinged = pingClaude(el, 'Overture engine request: check the Overture TikTok account (@overture.alarm.app) for views, likes, saves & comments, & rank the posts (Analysis tab). Follow the Overture processing-runbook.md (Analysis).');
@@ -1255,6 +1377,15 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     else if (t.dataset.lb) openLightbox(t.dataset.lb, +t.dataset.i);
     else if (t.dataset.hlb) { const h = hookById(t.dataset.hlb); openLb([h.thumb], 0, (h.kind === 'image' ? '' : 'Slide 1 of the original post: ') + h.text, () => h.kind === 'image' ? (h.category || 'Image') : `Original post · ${h.evidence || h.category}`); }
     else if (t.dataset.addIdea) await addHookToIdeas(t.dataset.addIdea, t);
+    else if (t.dataset.setAccount) {
+      const p = state.posts.find(x => x.id === t.dataset.setAccount), a = ACCOUNTS.find(x => x.handle === t.dataset.acc);
+      if (!p || !a || p.account === a.handle) return;
+      await patchPost(p.id, { account: a.handle });
+      toast(`${p.ref} is now for @${a.handle}. Use Reimagine hook, slides or caption to rewrite it for this persona`);
+    }
+    else if (t.dataset.variantOpen) { const id = t.dataset.variantOpen; state.variant = state.variant === id ? null : id; render(); view.querySelector(`[data-variant-make="${CSS.escape(id)}"]`)?.focus(); }
+    else if ('variantCancel' in t.dataset) { const id = state.variant; state.variant = null; render(); if (id) view.querySelector(`[data-variant-open="${CSS.escape(id)}"]`)?.focus(); }
+    else if (t.dataset.variantMake) await createVariant(t.dataset.variantMake, t.dataset.acc, t);
     else if (t.dataset.checkViews) {
       const p = state.posts.find(x => x.id === t.dataset.checkViews); const ch = chanOf(p);
       const pinged = pingClaude(t, `Overture engine request: check views of ${p.ref} (post ${p.id}) on the ${ch?.name || p.schedule?.channel || 'TikTok'} channel${ch?.handle ? ' (' + ch.handle + ')' : ''}. Follow the Overture processing-runbook.md (Check views).`);
@@ -1265,14 +1396,14 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     else if (t.dataset.unpost) { await patchPost(t.dataset.unpost, { stage: 'scheduled', postedAt: null }); toast('Moved back to Scheduled'); }
     else if (t.dataset.createCaption) {
       const p = state.posts.find(x => x.id === t.dataset.createCaption);
-      const pinged = pingClaude(t, `Overture engine request: create the caption and TikTok title of ${p.ref} (post ${p.id}). It has none yet. Follow the Overture processing-runbook.md (Reimagine caption rules). Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.`);
+      const pinged = pingClaude(t, `Overture engine request: create the caption and TikTok title of ${p.ref} (post ${p.id}). It has none yet. Follow the Overture processing-runbook.md (Reimagine caption rules). Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.${accNote(p)}`);
       await patchPost(p.id, { reimagine: { ...(p.reimagine || {}), caption: { status: 'queued', requestedAt: new Date().toISOString(), create: true } } });
       toast((await pinged) ? 'Queued: Claude will write the caption and title' : 'Queued. Claude was not notified automatically, so tell Claude "caption ' + p.ref + '"');
     }
     else if (t.dataset.reimagine) {
       // Queued for Claude: slides get a new composition (same original look), captions a new angle or viewpoint
       const p = state.posts.find(x => x.id === t.dataset.id); const kind = t.dataset.reimagine;
-      const pinged = pingClaude(t, `Overture engine request: reimagine the ${kind} of ${p.ref} (post ${p.id}). Follow the Overture processing-runbook.md.${kind === 'caption' ? ' Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.' : kind === 'hook' ? ' If I edited the headline (locked.cover), keep it exactly as saved.' : ''}`);
+      const pinged = pingClaude(t, `Overture engine request: reimagine the ${kind} of ${p.ref} (post ${p.id}). Follow the Overture processing-runbook.md.${kind === 'caption' ? ' Keep any headline or title I edited (locked.cover / locked.title) exactly as saved.' : kind === 'hook' ? ' If I edited the headline (locked.cover), keep it exactly as saved.' : ''}${accNote(p)}`);
       await patchPost(p.id, { reimagine: { ...(p.reimagine || {}), [kind]: { status: 'queued', requestedAt: new Date().toISOString() } } });
       if (!(await pinged)) toast('Queued. Claude was not notified automatically, so tell Claude "reimagine ' + p.ref + '"');
       toast(kind === 'slides' ? 'Queued: Claude will reimagine the slides' : kind === 'hook' ? 'Queued: Claude will rewrite the hook for Overture' : 'Queued: Claude will reimagine the caption');
@@ -1303,7 +1434,9 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     else if (t.dataset.approve2) {
       const p = state.posts.find(x => x.id === t.dataset.approve2);
       // Ping first, inside the click gesture; schedule() writes the queue entry Claude then reads
-      const ch = CHANNELS.find(c => c.key === t.dataset.channel) || CHANNELS[0]; if (!ch) return;
+      // Never fall back to another channel: a post only goes to the account it was approved for
+      const ch = CHANNELS.find(c => c.key === t.dataset.channel) || chanOfAcc(ACCOUNTS.find(a => a.handle === t.dataset.channel));
+      if (!ch) { toast('No Postiz channel for this account yet'); return; }
       const pinged = pingClaude(t, `Overture engine request: ${ch.label} on ${p.ref} (post ${p.id}) to the ${ch.name} channel (${ch.handle}, Postiz integration ${ch.id})${postsVideo(p) ? ', posting the video (video.src) instead of the photos' : ''}. Process it per the Overture processing-runbook.md.`);
       const queued = await schedule(p.id, ch);
       if (queued && !(await pinged)) toast('Queued. Claude was not notified automatically, so tell Claude "' + ch.label.toLowerCase() + ' ' + p.ref + '"');

@@ -34,7 +34,7 @@
     "account": "classical.music823",
     "label": "Violinist, 28",
     "handle": "classical.music823",
-    "postiz_integration_id": null,
+    "postiz_integration_id": "cmx7t042n0jj8nr0884z3wqr0",
     "image": "images/violinist.jpg",
     "image_source": null,
     "image_page": null,
@@ -62,10 +62,10 @@
     }
   },
   {
-    "account": "Student",
-    "label": "overture.study, TBC",
-    "handle": "overture.study (TBC)",
-    "postiz_integration_id": null,
+    "account": "charlie.studytok",
+    "label": "Student, 20",
+    "handle": "charlie.studytok",
+    "postiz_integration_id": "cmuuabucj0aj9l60y8ok5brsq",
     "image": "images/student.jpg",
     "image_source": "https://images.unsplash.com/photo-1604933762021-54a5858c9832?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop",
     "image_page": "https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4",

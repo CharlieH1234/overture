@@ -162,6 +162,26 @@ list four each).
   48 hours & compare within each experiment; because the pieces differ, look
   for patterns across several posts rather than single winners.
 
+## Accounts & personas
+
+The TikTok accounts and their personas are in `content/overture/accounts/accounts.json`
+(view: `content/overture/accounts/index.html`; rules: the Accounts section of
+`content/overture/brief.md`). Connected now (4 Dec): **overture.alarm.app** (main),
+**classical.music823** (Clara, violinist) and **charlie.studytok** (Maya, student).
+The parent, gym & traveller accounts aren't connected: never design for or schedule
+to them.
+
+- Each post has `account` (the handle), picked with the "Design for" chips on the
+  Ideas or Review card. Every request from the page says which account it's for.
+- Hooks, slide text, pieces, caption voice & the TikTok title come from that
+  account's entry (`who`, `job`, `energy`, `pieces`, `formats`, `persona.voice`,
+  `persona.stops`, `persona.hook`), within the guardrails & the brief's account
+  rules (student: university settings only; parent: no children's faces; gym: no
+  performance claims or supplements; traveller: founder-led, true stories only).
+- A post with no `account` is written for the main account, as before.
+- The closing slide & the caption's app line are the same on every account
+  (Charlie, 4 Dec): see "Create caption" & "Reimagine slides".
+
 ## Reimagine hook
 
 Triggered by **Add: Ideas** on a hook (which creates the idea post) or by
@@ -360,6 +380,36 @@ edits from me: "<direction>"", & the direction is also saved as
 - Keep `direction` on the status when you set it to `done`, so the card shows
   what was asked. Reply with one line on what changed.
 
+## Persona variant
+
+The "Test with another persona" button makes a hook test: a new post (new P-
+number, `variantOf` = the post it came from, `variantGroup` = the first post's id,
+`variantGroupRef` = "T-<its number>") for another connected account, with the same
+photos and `reimagine.variant: queued`. The page sets its time a few hours from the
+other posts in the test. Status field: `posts/<id>.reimagine.variant`.
+
+1. Read the new post, the post it came from, & every post in the group.
+2. **Pick a different piece** from the app catalogue for this account: prefer the
+   account's `pieces`, never one already used in the group, & one that suits the
+   photos' mood. Set `subject` ("<piece> (<composer>)").
+3. **Swap the app slides to that piece:** use the shared `img/app-<piece>.jpg` &
+   `-b.jpg` if they exist; otherwise make them from the A-2 or A-3 screenshot as in
+   "App screens" (alarm line set to the piece), publish as `img/app-<piece>.jpg`,
+   `img/app-<piece>-b.jpg` & their `img/t/` copies. Slides 1–2 stay exactly the
+   same files. Update `imageNote`.
+4. **Write for the persona:** a new hook (`cover`) that names the new piece & fits
+   the account's voice & formats (see "Reimagine hook": guardrails, never a copy
+   of another hook in the group); `overlays` (slide 1 = the hook, slide 2 =
+   composer & piece, the app slide empty, the closing slide's fixed text); a new
+   `title` & `caption` ("Create caption" rules, a different angle from the rest
+   of the group). Add `notes`: what this version tests against the others.
+5. Write `blocker: ""` & `reimagine.variant: { status: "done", doneAt, detail }`.
+6. Reply with one line: the account, the piece & the hook.
+
+Each post in a group is approved & scheduled on its own, to its own account
+(the Approve button uses `account`). The Analysis tab's "Hook tests" table
+compares them once their views are checked.
+
 ## Create video
 
 Triggered by **Create video** (or **Remake video**) under a Review card's
@@ -392,6 +442,10 @@ The text is burned into the video (Charlie asked for this for videos, 27 Nov);
 photo posts still keep their text off the images.
 
 ## Approve 2
+
+A post with an `account` has one button, "Approve → <account>", which writes
+`schedule.integrationId` for that account (the Postiz ids are in accounts.json).
+Posts without one still show the three channel buttons below.
 
 **Video posts:** if `schedule.media` is `"video"` (the card had a finished
 video with "Post as video" on), the steps change:
