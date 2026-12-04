@@ -403,9 +403,19 @@ video with "Post as video" on), the steps change:
 The reply says the video is in the TikTok inbox at that time, the caption is in
 Telegram, then pick the sound, switch on the AI-generated label, publish.
 
-Channel: **Overture.alarm.app** (Postiz TikTok, integration id
-`cmwf7nvfk014kms076xqd8f1m`). Approve 2 writes `schedule` on the post with that
-`integrationId`, the send time and `step: "queued"`.
+Channels (all Postiz TikTok Business). Each has its own button on the Review
+card; the steps are identical, only the integration id changes:
+
+| Button | Channel | Handle | Postiz integration id |
+|---|---|---|---|
+| Approve 2 | Overture.alarm.app | @overture.alarm.app | `cmwf7nvfk014kms076xqd8f1m` |
+| Approve 3 | Classical.music | @classical.music823 | `cmx7t042n0jj8nr0884z3wqr0` |
+| Approve 4 | Charlie-Studytok | @charlie.studytok | `cmuuabucj0aj9l60y8ok5brsq` |
+
+The button writes `schedule` on the post with that channel's `integrationId`
+and `channel` name, the send time and `step: "queued"`. Always schedule to
+`schedule.integrationId` as written on the post (not a default), and name the
+channel in the reply. "Approve 3/4" requests follow this whole section.
 
 Write each step to `schedule.step` (and a short `schedule.detail`) as you go, so
 the Scheduled tab shows progress. On any failure set `schedule.status: "error"`

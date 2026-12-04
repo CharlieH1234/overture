@@ -426,10 +426,11 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   const state = { view: 'ideas', hooks: [], posts: [], cat: 'All', status: 'all', platform: 'all', hookFormat: 'all', q: '', adding: false, canWrite: true, busy: {} };
   let db = null, comments = null;
 
-  // Postiz TikTok channels an approved post can go to (one Approve 2 button each)
-  // Overture's Postiz TikTok channels (one Approve 2 button each)
+  // Postiz TikTok channels an approved post can go to (one Approve button each, labelled by `label`)
   const CHANNELS = [
-    { key: 'ova', name: 'Overture.alarm.app', id: 'cmwf7nvfk014kms076xqd8f1m', handle: '@overture.alarm.app' }
+    { key: 'ova', label: 'Approve 2', name: 'Overture.alarm.app', id: 'cmwf7nvfk014kms076xqd8f1m', handle: '@overture.alarm.app' },
+    { key: 'cm', label: 'Approve 3', name: 'Classical.music', id: 'cmx7t042n0jj8nr0884z3wqr0', handle: '@classical.music823' },
+    { key: 'cst', label: 'Approve 4', name: 'Charlie-Studytok', id: 'cmuuabucj0aj9l60y8ok5brsq', handle: '@charlie.studytok' }
   ];
   // Retired channels: no Approve 2 button, but older posts sent there still show their channel and handle
   const OLD_CHANNELS = [];
@@ -941,14 +942,14 @@ button.step:disabled { opacity: 0.35; cursor: default; }
         <div class="schedule-row">
           <div class="field"><label for="w-${esc(p.id)}">Send at (your local time)</label><input type="datetime-local" id="w-${esc(p.id)}" data-edit-when="${esc(p.id)}" value="${esc(at)}"></div>
         </div>
-        <div class="note" style="font-size:12px;color:var(--muted)">Approve 2 sends the text-free photos through Telegram to compress them, uploads them to Postiz and schedules the post at this time on the TikTok channel you pick${CHANNELS.length ? ': ' + esc(CHANNELS.map(c => c.name).join(' or ')) : ' (no Overture channel is set up yet)'}. Progress shows in the Scheduled tab. Postiz puts the photos in your TikTok inbox as a draft whose description starts with each slide's text (no labels), then the caption; paste the slide text onto the slides, delete it from the description, add a sound and publish. With "Post as video" on, the video (text already in it) goes instead; TikTok drops the description of video drafts, so the caption comes to Telegram to paste in.</div>
+        <div class="note" style="font-size:12px;color:var(--muted)">Approve sends the text-free photos through Telegram to compress them, uploads them to Postiz and schedules the post at this time on the TikTok channel you pick${CHANNELS.length ? ': ' + esc(CHANNELS.map(c => c.name).join(' or ')) : ' (no Overture channel is set up yet)'}. Progress shows in the Scheduled tab. Postiz puts the photos in your TikTok inbox as a draft whose description starts with each slide's text (no labels), then the caption; paste the slide text onto the slides, delete it from the description, add a sound and publish. With "Post as video" on, the video (text already in it) goes instead; TikTok drops the description of video drafts, so the caption comes to Telegram to paste in.</div>
         ${blockers.length ? `<span class="blocker">${esc(blockers.join(' · '))}</span>` : ''}
         ${captionBtn(p)}
         ${res}
       </div>
       <div class="actions">
         ${CHANNELS.length ? '' : '<button class="btn primary" type="button" disabled title="Add an Overture TikTok channel to the engine first">Approve 2 – no channel yet</button>'}
-        ${CHANNELS.map(c => `<button class="btn primary" type="button" data-approve2="${esc(p.id)}" data-channel="${c.key}" ${state.canWrite && !blockers.length && !state.busy[p.id] ? '' : 'disabled'}>${state.busy[p.id] ? 'Queuing…' : `Approve 2 – ${esc(c.name)}`}</button>`).join('')}
+        ${CHANNELS.map(c => `<button class="btn primary" type="button" data-approve2="${esc(p.id)}" data-channel="${c.key}" ${state.canWrite && !blockers.length && !state.busy[p.id] ? '' : 'disabled'}>${state.busy[p.id] ? 'Queuing…' : `${esc(c.label)} – ${esc(c.name)}`}</button>`).join('')}
         <button class="btn link" type="button" data-back="${esc(p.id)}" ${state.canWrite ? '' : 'disabled'}>Back to ideas</button>
       </div>
     </article>`;
@@ -956,7 +957,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
 
   function renderScheduled() {
     const posts = state.posts.filter(p => p.stage === 'scheduled').sort((a, b) => String(a.schedule?.at).localeCompare(String(b.schedule?.at)));
-    if (!posts.length) return `<div class="empty-state">Nothing scheduled yet. Posts land here after "Approve 2 – Schedule".</div>`;
+    if (!posts.length) return `<div class="empty-state">Nothing scheduled yet. Posts land here after an Approve button (2, 3 or 4).</div>`;
     return `<div class="cards">${posts.map(p => {
       const s = p.schedule || {};
       const when = s.at ? new Date(s.at).toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' }) : '';
@@ -1195,9 +1196,9 @@ button.step:disabled { opacity: 0.35; cursor: default; }
       const p = state.posts.find(x => x.id === t.dataset.approve2);
       // Ping first, inside the click gesture; schedule() writes the queue entry Claude then reads
       const ch = CHANNELS.find(c => c.key === t.dataset.channel) || CHANNELS[0]; if (!ch) return;
-      const pinged = pingClaude(t, `Overture engine request: Approve 2 on ${p.ref} (post ${p.id}) to the ${ch.name} channel${postsVideo(p) ? ', posting the video (video.src) instead of the photos' : ''}. Process it per the Overture processing-runbook.md.`);
+      const pinged = pingClaude(t, `Overture engine request: ${ch.label} on ${p.ref} (post ${p.id}) to the ${ch.name} channel (${ch.handle}, Postiz integration ${ch.id})${postsVideo(p) ? ', posting the video (video.src) instead of the photos' : ''}. Process it per the Overture processing-runbook.md.`);
       const queued = await schedule(p.id, ch);
-      if (queued && !(await pinged)) toast('Queued. Claude was not notified automatically, so tell Claude "approved ' + p.ref + '"');
+      if (queued && !(await pinged)) toast('Queued. Claude was not notified automatically, so tell Claude "' + ch.label.toLowerCase() + ' ' + p.ref + '"');
     }
   });
 
