@@ -105,9 +105,10 @@ maxDimension 2400), index what each shows, and never reuse old exports without
 checking. Never paint over text in a screenshot.
 
 - **Where:** at most one app slide per post, on slide 3 or later (never slide 1).
-  It's the one place the slide text can name Overture, naturally, e.g. "found an
-  alarm that plays Grieg instead of a beep" over the alarm list. The caption still
-  never names Overture.
+  It's one of two places the slide text can name Overture, naturally, e.g. "found an
+  alarm that plays Grieg instead of a beep" over the alarm list. The other is the
+  closing slide's fixed line (see "Reimagine slides"). The caption names it only in
+  its fixed line under the tagline (see "Create caption").
 - **Which:** an "Homescreen alarm set NN" frame showing the post's own piece
   (frames exist for Arabesque No. 1, The Marriage of Figaro, Pomp & Circumstance,
   Minuet for String Quartet, Prelude in C Major, Flight of the Bumblebee), the
@@ -155,7 +156,8 @@ list four each).
   (series test).
 - New formats: **Sunrise photo** (no person) & **App screenshot** (B6: a real
   "Homescreen alarm set" frame on slide 1, a one-off exception to the app-slide
-  rule; hook & caption still don't name Overture; never AI-generate the app).
+  rule; the hook still doesn't name Overture & the caption names it only in its
+  fixed app line; never AI-generate the app).
 - Build slides in the post's `experiment.format`, not a new one. Read stats at
   48 hours & compare within each experiment; because the pieces differ, look
   for patterns across several posts rather than single winners.
@@ -214,12 +216,18 @@ Status field: `posts/<id>.reimagine.caption`.
   the body (e.g. "Grieg's Morning Mood opens with one quiet flute…"), 2 to 4
   short lines in Overture's tone, then the tagline, then the hashtags. Under
   2,200 characters.
-  - **Never mention Overture** (or "the app", "this alarm app", features, the
-    trial or how it works). The caption is about the feeling, the mood of the
-    piece, and the result: how the morning feels when you wake to it.
-  - **End with the tagline on its own line:** "Mornings deserve better than a
-    beeping alarm." (changed from "…than a beep." on 18 Nov; on a closing
-    slide it's "mornings deserve better\nthan a beeping alarm")
+  - **Don't mention Overture in the body** (or "the app", "this alarm app",
+    features, the trial or how it works). The body is about the feeling, the
+    mood of the piece, and the result: how the morning feels when you wake to it.
+    The only place the caption names it is the fixed line below.
+  - **End with the tagline, then the app line directly under it** (Charlie, 4 Dec),
+    exactly:
+    ```
+    Mornings deserve better than a beeping alarm.
+    I use 'Overture classical alarm' app to start calm.
+    ```
+    (The tagline changed from "…than a beep." on 18 Nov. The closing slide uses
+    different text: see "Reimagine slides".)
   - **Hashtags, in this order:** `#classicalmusic #alarm #wakeup #<composer>`,
     where the last is the featured composer's surname in lowercase
     (`#grieg`, `#mozart`, `#debussy`, `#bach`, `#satie`), then **one rotating
@@ -258,8 +266,10 @@ tell the operator; don't retry.
      Overture, and only naturally, e.g. "found an alarm that plays grieg / instead
      of a beep" or "overture: grieg at 6:30, / radio one tap away". No sales line,
      no price, never implying the radio starts by itself.
-   - Last slide: the close, ending on the tagline "mornings deserve better /
-     than a beeping alarm". No "link in bio" claims we can't back.
+   - Last slide: the close, with this text exactly (Charlie, 4 Dec; it replaces
+     "mornings deserve better / than a beeping alarm"):
+     `mornings deserve better\nthan beep beep beep\nI use\n'Overture classical alarm' app`
+     No "link in bio" claims we can't back.
    - Every other slide's text is about the feeling, the music & the morning,
      never the app.
    - The app slide's image is the screenshot itself, never generated: place it
