@@ -21,10 +21,9 @@ Never edit it by hand.
   `schedule.md` so Charlie sets it in the app.
 - **No fake first-person use.** An invented persona never claims to use the app
   in the first person in a hook, slide or caption body. Rewrite those as POV or
-  in the brand's voice. The one exception is the fixed app line on the closing
-  slide and under the caption tagline ("I use 'Overture classical alarm' app…"),
-  which Charlie chose for every account on 4 Dec; it relies on each bio saying
-  the account is Overture's.
+  in the brand's voice. (The "I use 'Overture classical alarm' app" closing line
+  was dropped on 4 Dec: captions end on the tagline & the closing slide shows the
+  tagline only.)
   "Someone showed me", "I tried 10 alarm apps", "downloaded this by mistake" and
   "saved my sanity" style hooks are out unless they're true and come from a real
   person who is disclosed.

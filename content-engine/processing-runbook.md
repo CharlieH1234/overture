@@ -105,10 +105,9 @@ maxDimension 2400), index what each shows, and never reuse old exports without
 checking. Never paint over text in a screenshot.
 
 - **Where:** at most one app slide per post, on slide 3 or later (never slide 1).
-  It's one of two places the slide text can name Overture, naturally, e.g. "found an
-  alarm that plays Grieg instead of a beep" over the alarm list. The other is the
-  closing slide's fixed line (see "Reimagine slides"). The caption names it only in
-  its fixed line under the tagline (see "Create caption").
+  It's the only place the slide text can name Overture, naturally, e.g. "found an
+  alarm that plays Grieg instead of a beep" over the alarm list. The closing slide &
+  the caption never name it (Charlie, 4 Dec: see "Create caption").
 - **Which:** an "Homescreen alarm set NN" frame showing the post's own piece
   (frames exist for Arabesque No. 1, The Marriage of Figaro, Pomp & Circumstance,
   Minuet for String Quartet, Prelude in C Major, Flight of the Bumblebee), the
@@ -156,8 +155,8 @@ list four each).
   (series test).
 - New formats: **Sunrise photo** (no person) & **App screenshot** (B6: a real
   "Homescreen alarm set" frame on slide 1, a one-off exception to the app-slide
-  rule; the hook still doesn't name Overture & the caption names it only in its
-  fixed app line; never AI-generate the app).
+  rule; the hook still doesn't name Overture & neither does the caption; never
+  AI-generate the app).
 - Build slides in the post's `experiment.format`, not a new one. Read stats at
   48 hours & compare within each experiment; because the pieces differ, look
   for patterns across several posts rather than single winners.
@@ -179,8 +178,8 @@ to them.
   rules (student: university settings only; parent: no children's faces; gym: no
   performance claims or supplements; traveller: founder-led, true stories only).
 - A post with no `account` is written for the main account, as before.
-- The closing slide & the caption's app line are the same on every account
-  (Charlie, 4 Dec): see "Create caption" & "Reimagine slides".
+- The closing slide & the caption's ending (the tagline only) are the same on
+  every account: see "Create caption" & "Reimagine slides".
 
 ## Reimagine hook
 
@@ -239,15 +238,15 @@ Status field: `posts/<id>.reimagine.caption`.
   - **Don't mention Overture in the body** (or "the app", "this alarm app",
     features, the trial or how it works). The body is about the feeling, the
     mood of the piece, and the result: how the morning feels when you wake to it.
-    The only place the caption names it is the fixed line below.
-  - **End with the tagline, then the app line directly under it** (Charlie, 4 Dec),
-    exactly:
+    The caption never names it.
+  - **End with the tagline, then the hashtags**, exactly:
     ```
     Mornings deserve better than a beeping alarm.
-    I use 'Overture classical alarm' app to start calm.
     ```
-    (The tagline changed from "…than a beep." on 18 Nov. The closing slide uses
-    different text: see "Reimagine slides".)
+    No "I use 'Overture classical alarm' app" line & no "Search appstore…" line
+    (Charlie, 4 Dec, evening: he thinks TikTok throttled views on posts that had
+    them; this reverses that morning's app line). The tagline changed from
+    "…than a beep." on 18 Nov.
   - **Hashtags, in this order:** `#classicalmusic #alarm #wakeup #<composer>`,
     where the last is the featured composer's surname in lowercase
     (`#grieg`, `#mozart`, `#debussy`, `#bach`, `#satie`), then **one rotating
@@ -286,9 +285,11 @@ tell the operator; don't retry.
      Overture, and only naturally, e.g. "found an alarm that plays grieg / instead
      of a beep" or "overture: grieg at 6:30, / radio one tap away". No sales line,
      no price, never implying the radio starts by itself.
-   - Last slide: the close, with this text exactly (Charlie, 4 Dec; it replaces
-     "mornings deserve better / than a beeping alarm"):
-     `mornings deserve better\nthan beep beep beep\nI use\n'Overture classical alarm' app`
+   - Last slide: the close, with this text exactly:
+     `mornings deserve better\nthan a beeping alarm`
+     No "I use…" line & no "Search appstore / Overture.classical.alarm" line
+     (Charlie, 4 Dec, evening: he thinks TikTok throttled views on posts that had
+     them).
      No "link in bio" claims we can't back.
    - Every other slide's text is about the feeling, the music & the morning,
      never the app.
@@ -400,7 +401,7 @@ other posts in the test. Status field: `posts/<id>.reimagine.variant`.
 4. **Write for the persona:** a new hook (`cover`) that names the new piece & fits
    the account's voice & formats (see "Reimagine hook": guardrails, never a copy
    of another hook in the group); `overlays` (slide 1 = the hook, slide 2 =
-   composer & piece, the app slide empty, the closing slide's fixed text); a new
+   composer & piece, the app slide empty, the closing slide's tagline); a new
    `title` & `caption` ("Create caption" rules, a different angle from the rest
    of the group). Add `notes`: what this version tests against the others.
 5. Write `blocker: ""` & `reimagine.variant: { status: "done", doneAt, detail }`.
