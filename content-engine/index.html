@@ -41,7 +41,7 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .masthead .meta b { color: var(--ink); font-weight: 500; }
 
 /* Pipeline tabs: the stages a post moves through */
-.pipeline { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); margin-bottom: 20px; }
+.pipeline { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 1px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--line); margin-bottom: 20px; }
 .pipeline button { border: 0; background: var(--surface); padding: 12px 14px; text-align: left; cursor: pointer; display: grid; gap: 2px; min-width: 0; }
 .pipeline .step { font: 500 11px/1 var(--mono); color: var(--muted); letter-spacing: 0.06em; text-transform: uppercase; }
 .pipeline .label { font-weight: 600; font-size: 15px; }
@@ -49,8 +49,56 @@ button, input, select, textarea { font: inherit; color: inherit; }
 .pipeline button[aria-selected="true"] { background: var(--accent-soft); box-shadow: inset 0 -3px 0 var(--accent); }
 .pipeline button[aria-selected="true"] .step { color: var(--accent); }
 @media (max-width: 560px) {
-  .pipeline { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .pipeline button { padding: 10px; }
+  .pipeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .pipeline button { padding: 10px 8px; }
+  .pipeline .label { font-size: 13px; overflow-wrap: anywhere; }
+  .pipeline .count { font-size: 12px; }
+}
+@media (min-width: 561px) and (max-width: 900px) {
+  .pipeline { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
+
+/* Accounts: the TikTok accounts we run & their personas (data from content/overture/accounts/accounts.json) */
+.acc-intro { color: var(--muted); max-width: 72ch; margin: 0 0 16px; }
+.acc-table-wrap { overflow-x: auto; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); }
+.acc-table { border-collapse: collapse; width: 100%; min-width: 960px; }
+.acc-table th, .acc-table td { text-align: left; vertical-align: top; padding: 12px; border-bottom: 1px solid var(--line); }
+.acc-table th { font: 500 11px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+.acc-table tbody tr:last-child td { border-bottom: 0; }
+.acc-table .c-photo { width: 150px; }
+.acc-sub, .acc-credit { display: block; color: var(--muted); font-size: 12.5px; line-height: 1.4; }
+.acc-credit { margin-top: 6px; font-size: 11.5px; }
+.acc-serif { font-family: var(--display); font-size: 15px; }
+.acc-img { display: block; width: 128px; aspect-ratio: 4 / 5; object-fit: cover; border-radius: 10px; background: var(--surface-2); }
+.acc-img.portrait { width: 140px; flex: none; }
+.acc-img.missing { display: flex; align-items: center; justify-content: center; text-align: center; color: var(--muted); font-size: 12px; border: 1px dashed var(--muted); background: transparent; padding: 8px; }
+.acc-pill { display: inline-block; background: var(--accent-soft); color: var(--ink); border-radius: 999px; padding: 2px 10px; font-size: 12.5px; white-space: nowrap; }
+.acc-personas { display: grid; gap: 16px; }
+.acc-persona { background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 18px; }
+.acc-persona-head { display: flex; gap: 18px; align-items: flex-start; margin-bottom: 14px; }
+.acc-persona h3 { font: 600 19px/1.25 var(--display); margin: 2px 0; }
+.acc-role { margin: 0 0 6px; color: var(--muted); }
+.acc-headline { margin: 0; }
+.acc-fields { display: grid; grid-template-columns: 1fr 1fr; gap: 12px 24px; margin: 0; }
+.acc-fields dt { font: 500 11px/1.3 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; margin-bottom: 2px; }
+.acc-fields dd { margin: 0; }
+.acc-h2 { font: 600 21px/1.3 var(--display); margin: 32px 0 12px; }
+.acc-foot { color: var(--muted); font-size: 13px; margin-top: 24px; border-top: 1px solid var(--line); padding-top: 12px; }
+@media (max-width: 760px) {
+  .acc-table-wrap { border: 0; background: transparent; overflow: visible; }
+  .acc-table { min-width: 0; }
+  .acc-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  .acc-table, .acc-table tbody, .acc-table tr, .acc-table td { display: block; }
+  .acc-table tbody { display: grid; gap: 12px; }
+  .acc-table tr { display: grid; grid-template-columns: 112px minmax(0, 1fr); column-gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .acc-table td { grid-column: 2; padding: 0 0 10px; border: 0; }
+  .acc-table td:last-child { padding-bottom: 0; }
+  .acc-table td::before { content: attr(data-label); display: block; font: 500 10.5px/1.4 var(--mono); color: var(--muted); text-transform: uppercase; letter-spacing: .06em; }
+  .acc-table td.c-photo { grid-column: 1; grid-row: 1 / span 7; width: auto; padding: 0; }
+  .acc-table td.c-photo::before { display: none; }
+  .acc-img { width: 112px; }
+  .acc-fields { grid-template-columns: 1fr; }
+  .acc-persona-head { flex-direction: column; }
 }
 
 .notice { border: 1px solid var(--line); background: var(--surface); border-radius: 8px; padding: 10px 14px; margin-bottom: 16px; color: var(--muted); }
@@ -391,6 +439,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   </header>
 
   <nav class="pipeline" role="tablist" aria-label="Pipeline">
+    <button role="tab" data-view="accounts" id="tab-accounts"><span class="step">Who</span><span class="label">Accounts</span><span class="count" data-count="accounts">–</span></button>
     <button role="tab" data-view="hooks" id="tab-hooks"><span class="step">Library</span><span class="label">Hooks/Images</span><span class="count" data-count="hooks">–</span></button>
     <button role="tab" data-view="ideas" id="tab-ideas"><span class="step">Step 1</span><span class="label">Ideas</span><span class="count" data-count="ideas">–</span></button>
     <button role="tab" data-view="review" id="tab-review"><span class="step">Step 2</span><span class="label">Review</span><span class="count" data-count="review">–</span></button>
@@ -412,6 +461,8 @@ button.step:disabled { opacity: 0.35; cursor: default; }
 <div id="tt" class="tt-wrap" hidden role="dialog" aria-modal="true" aria-label="TikTok preview"></div>
 <dialog id="promptdlg" class="pdlg" aria-labelledby="pd-title"></dialog>
 <div id="toast" class="toast" hidden role="status"></div>
+<!-- ACCOUNTS DATA: a copy of content/overture/accounts/accounts.json. Update it whenever that file changes. -->
+<script type="application/json" id="accounts-data">[{"account":"Overture.alarm.app","label":"Main account","handle":"overture.alarm.app","postiz_integration_id":"cmwf7nvfk014kms076xqd8f1m","image":"images/main.jpg","image_source":"https://images.unsplash.com/photo-1758522489184-f90ee8dd0c92?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-holding-coffee-cup-and-looking-at-phone-in-kitchen-hDUilxsdPe0","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"Everyone; radio-loyal professional 25–40 first","job":"Keep my classical radio, lose the box by the bed.","energy":"All","pieces":"Whole catalogue","formats":"App demos, music-mood series, lists, founder story, tests of new formats","persona":{"persona":"No single persona","age":"","role":"The brand, speaking to everyone the app is for","headline":"Shows what Overture is and does, and tests formats before the persona accounts pick them up.","about":"Leads with the primary ICP: a UK professional, 25–40, who wakes or commutes to classical radio and wants it without the box by the bed. Also speaks to lapsed listeners, dark-mornings risers and sensitive wakers.","morning":"","job":"Keep my classical radio, lose the box by the bed. Wake me without the jolt.","frustrations":"The iPhone beep; getting up at 6:30 in the dark; a radio habit that doesn't travel.","tiktok":"Music-mood series, lists with the app as one tip, two-movement demos with real screenshots, the founder story, festive and seasonal posts.","stops":"A piece they recognise; a real problem with iPhone alarms solved in one slide.","objections":"I can already set a song as my alarm. Why pay for an alarm app?","fit":"The only account that shows the full product: a piece wakes you, then one tap to Classic FM, BBC Radio 3 or Magic Classical. Timers that end in music.","voice":"Premium, warm, brief, a little witty. British spelling, no exclamation marks.","hook":"iPhone alarms can't play the radio. So we built this."}},{"account":"classical.music823","label":"Violinist, 28","handle":"classical.music823","postiz_integration_id":null,"image":"images/violinist.jpg","image_source":null,"image_page":null,"image_credit":"Painting you supplied","who":"Classical lovers 25–40: players, concert and ballet-goers, romantic aesthetes","job":"Make my morning beautiful, and make me laugh about music.","energy":"Playful, beautiful","pieces":"Clair de Lune, Moonlight Sonata, The Swan, Nutcracker pieces, The Marriage of Figaro","formats":"Musical jokes, “what to listen for”, ballet moments, tier lists","persona":{"persona":"Clara","age":"28","role":"Freelance violinist, London","headline":"Plays for a living and wants her mornings to be as beautiful as the music, with a laugh along the way.","about":"Plays in freelance orchestras and teaches violin in the afternoons. Loves the ballet, candlelit concerts and old concert halls, and has a dry sense of humour about musician life.","morning":"Late concerts mean late nights. The phone's default alarm is the first ugly sound of her day, and it grates on a trained ear.","job":"Make my morning beautiful, and make me laugh about the thing I love.","frustrations":"Classical music sold as background noise; alarms that sound like a smoke detector; content that gets the music wrong.","tiktok":"Musician humour, ballet and concert-hall aesthetics, practice-room clips. Saves pieces she wants to learn; sends jokes to her section's group chat.","stops":"A joke only players get; a piece she loves, used well; candlelight, old rooms and good light.","objections":"I could set my own recording as an alarm.","fit":"A piece she loves wakes her gently (Clair de Lune, The Swan), then one tap to BBC Radio 3. The Nutcracker pieces in December.","voice":"Playful, knowing, romantic: talks about music like a player. If Clara isn't a real, disclosed person, the bio says the account is Overture's and she never claims to use the app.","hook":"If Beethoven had an alarm, it would knock four times"}},{"account":"Student","label":"overture.study, TBC","handle":"overture.study (TBC)","postiz_integration_id":null,"image":"images/student.jpg","image_source":"https://images.unsplash.com/photo-1604933762021-54a5858c9832?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-using-laptop-in-workspace-HA-0i0E7sq4","image_credit":"Photo: Daniel Thomas / Unsplash","who":"University students, 18–24, revising","job":"Wake me calm and get me into study mode.","energy":"Calm, then focused","pieces":"Prelude in C Major, Gymnopédie No. 1, Arabesque No. 1; Symphony No. 5 for exam day","formats":"Study mornings, calm day vs exam day, study timers, dark academia","persona":{"persona":"Maya","age":"20","role":"Second-year English student at a UK university","headline":"Wants to wake calm and get straight into study mode, not lose the first hour of a revision day.","about":"Lives in a shared house, works a weekend café shift and revises in the library with headphones on. Likes candles, notebooks and the 'romanticise studying' look.","morning":"Snoozes a harsh alarm three times, then scrolls in bed and starts the day already behind and on edge.","job":"Wake me calm and get me into study mode.","frustrations":"Alarms that make her jump; mornings lost to her phone; feeling behind before she's started.","tiktok":"StudyTok, study-with-me, dark academia, revision tips. Saves routines and revision methods to try.","stops":"A desk at 6:30 with a lamp on; exam-day energy; a routine she could copy tomorrow.","objections":"Money is tight and she's wary of subscriptions. She'll start the free trial, so the first morning has to land.","fit":"Gymnopédie No. 1 or Prelude in C Major to wake; a focus timer that ends in Bach; Symphony No. 5 on exam day.","voice":"Gentle, lower-case, 'you' and POV. Calm, never preachy. Feelings only: no claims about the nervous system.","hook":"Revision day: Satie. Exam day: Beethoven."}},{"account":"Parent","label":"overture.mornings, TBC","handle":"overture.mornings (TBC)","postiz_integration_id":null,"image":"images/parent.jpg","image_source":"https://images.unsplash.com/photo-1545386673-7723f55e5490?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/woman-holding-teacup-while-standing-near-window-inside-room-during-daytime-3LbpZo8MG8A","image_credit":"Photo: Daiga Ellaby / Unsplash","who":"Working mums 30–40, children at primary school","job":"Give me a calm minute before the chaos.","energy":"Calm, then playful","pieces":"Gymnopédie No. 1, The Swan, Clair de Lune; Flight of the Bumblebee and March (Nutcracker) for timers","formats":"The calm minute, school-run timers, dark-morning lists","persona":{"persona":"Sophie","age":"35","role":"Part-time marketing manager, mum of two (5 and 7)","headline":"Wants five calm minutes to herself before the school run takes over.","about":"Works three days a week, partly from home. Two children at the local primary; her partner leaves early, so the school run is hers.","morning":"Up at 6:30 before the kids. By 7:15 it's lunchboxes, lost shoes and shouting up the stairs, and the alarm started the stress before her feet hit the floor.","job":"Give me a calm minute before the chaos.","frustrations":"No moment to herself; nagging the kids to get dressed; starting work already frazzled.","tiktok":"Momtok, slow mornings, 'opening shift' routines, home organisation. Saves hacks; sends the funny ones to her partner and friends.","stops":"A realistic morning, not a perfect one; a trick that gets kids out of the door; a quiet kitchen at dawn.","objections":"Do I really need another app? Is an alarm worth paying for?","fit":"The Swan or Clair de Lune for her own wake-up; a shoes-on timer that ends in Flight of the Bumblebee; carols until Christmas.","voice":"Warm, honest, funny about the chaos. 'You' and POV. No children's faces in any image.","hook":"Five calm minutes before the school run"}},{"account":"Gym","label":"overture.loud, TBC","handle":"overture.loud (TBC)","postiz_integration_id":null,"image":"images/gym.jpg","image_source":"https://images.unsplash.com/photo-1641337221253-fdc7237f6b61?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/a-man-holding-a-dumbbell-in-a-gym-k47w6BeapCs","image_credit":"Photo: Luke Witter / Unsplash","who":"Men 18–25 who train early","job":"Get me out of bed and into the gym.","energy":"Maximum drama","pieces":"Ride of the Valkyries, Symphony No. 5, Flight of the Bumblebee, Pomp and Circumstance","formats":"Tier lists, “classical is for bedtime, they said”, 5:30 POV, rest timers","persona":{"persona":"Josh","age":"22","role":"Graduate trainee who trains before work","headline":"Wants a reason to get out of bed at 5:30 and into the gym, and to feel unstoppable doing it.","about":"Shares a flat with mates, trains five or six mornings a week and follows discipline and gym creators. Thinks of classical music as posh or for sleeping.","morning":"Sets three alarms, snoozes all of them, misses the session and feels rubbish all day.","job":"Get me out of bed and into the gym.","frustrations":"Snoozing; losing momentum; alarms he has learnt to sleep through.","tiktok":"Gym, discipline and 5am content, motivation edits. Shares memes to group chats and argues in the comments.","stops":"Big, dramatic music; a challenge; a ranking he wants to argue with.","objections":"Classical is for old people. Why pay when the phone already has alarms?","fit":"Ride of the Valkyries or Symphony No. 5 at 5:30; a rest timer that ends in Beethoven.","voice":"Short, punchy, deadpan; capitals for emphasis, no exclamation marks. No claims about performance.","hook":"Classical is for bedtime, they said"}},{"account":"Traveller","label":"overture.travels, TBC","handle":"overture.travels (TBC)","postiz_integration_id":null,"image":"images/traveller.jpg","image_source":"https://images.unsplash.com/photo-1787724779240-9621e9317207?ixlib=rb-4.1.0&q=85&fm=jpg&cs=srgb&crop=faces&w=480&h=600&fit=crop","image_page":"https://unsplash.com/photos/man-working-on-laptop-in-hotel-0EWGEaMD_Gw","image_credit":"Photo: Vitaly Gariev / Unsplash","who":"30–45 work travellers with a radio habit at home","job":"My usual wake-up, wherever I sleep.","energy":"Calm, steady","pieces":"Morning Mood, Prelude in C Major, Minuet for String Quartet, Rosamunde Quartet","formats":"Founder-led stories, hotel-room POV, carry-on lists, “same piece, different city”","persona":{"persona":"James","age":"36","role":"Consultant who travels for work most weeks","headline":"Wants the same calm wake-up in every hotel room that his radio alarm gives him at home.","about":"Lives outside London and is away two or three nights most weeks, often abroad. At home a clock radio wakes him to Classic FM.","morning":"On the road it's the phone's beep, a strange room and a 6am taxi, so he starts the day on edge rather than on his own terms.","job":"My usual wake-up, wherever I sleep.","frustrations":"Hotel alarm clocks he can't work; jet-lagged starts; losing his routine away from home.","tiktok":"Business-travel tips, carry-on packing lists, hotel and lounge content. Saves packing lists.","stops":"A hotel window at dawn; a packing list he can steal; a calm, competent tone.","objections":"Does it work abroad, and without hotel wifi?","fit":"His piece wakes him from the phone, then one tap to live classical radio. Confirm which stations stream abroad before posting about it.","voice":"Founder-led and true: you, telling your own story. Calm, dry, a little witty.","hook":"Hotel room, same wake-up"}}]</script>
 
 <script>
 (() => {
@@ -450,7 +501,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   // Where a hook was found: its platform field, else read from the post link
   const PLATFORMS = ['TikTok', 'Instagram', 'Other'];
   const platOf = h => h.platform || (/tiktok\.com/.test(h.postUrl || '') ? 'TikTok' : /instagram\.com/.test(h.postUrl || '') ? 'Instagram' : 'Other');
-  if (/^#(hooks|ideas|review|scheduled|posted|analysis)$/.test(location.hash)) state.view = location.hash.slice(1);
+  if (/^#(accounts|hooks|ideas|review|scheduled|posted|analysis)$/.test(location.hash)) state.view = location.hash.slice(1);
 
   const $ = s => document.querySelector(s);
   const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
@@ -469,8 +520,8 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   function counts() {
     const by = s => state.posts.filter(p => p.stage === s).length;
     const ranked = ((state.analysis?.videos?.length ? state.analysis.videos : state.analysis?.posts) || []).filter(r => r.views != null).length;
-    const c = { hooks: state.hooks.length, ideas: by('idea'), review: by('review'), scheduled: by('scheduled'), posted: by('posted'), analysis: ranked };
-    document.querySelectorAll('[data-count]').forEach(el => (el.textContent = c[el.dataset.count] + (el.dataset.count === 'hooks' ? ' items' : el.dataset.count === 'analysis' ? ' ranked' : ' posts')));
+    const c = { accounts: ACCOUNTS.length, hooks: state.hooks.length, ideas: by('idea'), review: by('review'), scheduled: by('scheduled'), posted: by('posted'), analysis: ranked };
+    document.querySelectorAll('[data-count]').forEach(el => (el.textContent = c[el.dataset.count] + (el.dataset.count === 'hooks' ? ' items' : el.dataset.count === 'analysis' ? ' ranked' : el.dataset.count === 'accounts' ? ' accounts' : ' posts')));
     document.querySelectorAll('.pipeline button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.view === state.view)));
   }
 
@@ -485,12 +536,69 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     const redoKept = redoEl && document.activeElement === redoEl && { pos: redoEl.selectionStart };
     if (redoKept) queueMicrotask(() => { const el = v.querySelector('[data-redo-text]'); if (el) { el.focus(); el.setSelectionRange(redoKept.pos, redoKept.pos); } });
     queueMicrotask(() => { const el = kept && v.querySelector('[data-edit-input]'); if (el) { el.value = kept.value; if (kept.focused) { el.focus(); el.setSelectionRange(kept.pos, kept.pos); } } });
-    if (state.view === 'hooks') v.innerHTML = renderHooks();
+    if (state.view === 'accounts') v.innerHTML = renderAccounts();
+    else if (state.view === 'hooks') v.innerHTML = renderHooks();
     else if (state.view === 'ideas') v.innerHTML = renderStage('idea');
     else if (state.view === 'review') v.innerHTML = renderStage('review');
     else if (state.view === 'posted') v.innerHTML = renderPosted();
     else if (state.view === 'analysis') v.innerHTML = renderAnalysis();
     else v.innerHTML = renderScheduled();
+  }
+
+  // ── Accounts ─────────────────────────────────────────────────────────
+  // The TikTok accounts we run & their personas. Data is the embedded copy of accounts.json;
+  // images are internal planning only (never for TikTok, slideshows or profile pictures).
+  const ACCOUNTS = (() => { try { return JSON.parse(document.getElementById('accounts-data').textContent) || []; } catch (e) { return []; } })();
+  const ACC_FIELDS = [['about', 'Who they are'], ['morning', 'Mornings now'], ['job', 'The job, in their words'], ['frustrations', 'Frustrations'], ['tiktok', 'On TikTok'], ['stops', 'What stops their scroll'], ['objections', 'Objections to paying'], ['fit', 'Where Overture fits'], ['voice', 'Account voice'], ['hook', 'Hook to test first', 'acc-serif']];
+  const accText = v => (v == null ? '' : String(v).trim());
+  const accImg = (a, cls) => accText(a.image)
+    ? `<img class="acc-img ${cls}" data-acc-img src="accounts/${esc(a.image)}" alt="Persona image for ${esc(a.account)}" loading="lazy">`
+    : `<div class="acc-img ${cls} missing">Image to come</div>`;
+  // A missing image file shows a plain placeholder box instead of a broken image
+  document.addEventListener('error', e => {
+    const el = e.target;
+    if (el && el.matches && el.matches('img[data-acc-img]')) {
+      const box = document.createElement('div'); box.className = el.className + ' missing'; box.textContent = 'Image to come';
+      el.replaceWith(box);
+    }
+  }, true);
+  function renderAccounts() {
+    if (!ACCOUNTS.length) return '<div class="empty-state">No accounts yet.</div>';
+    const rows = ACCOUNTS.map(a => {
+      const sub = [a.label, a.handle].map(accText).filter(Boolean).map(s => `<span class="acc-sub">${esc(s)}</span>`).join('');
+      const job = accText(a.job), energy = accText(a.energy), credit = accText(a.image_credit);
+      return `<tr>
+        <td class="c-photo" data-label="Persona">${accImg(a, '')}${credit ? `<span class="acc-credit">${esc(credit)}</span>` : ''}</td>
+        <td data-label="Account"><strong>${esc(accText(a.account))}</strong>${sub}</td>
+        <td data-label="Who it’s for">${esc(accText(a.who))}</td>
+        <td data-label="Job, in their words">${job ? `<span class="acc-serif">“${esc(job)}”</span>` : ''}</td>
+        <td data-label="Energy">${energy ? `<span class="acc-pill">${esc(energy)}</span>` : ''}</td>
+        <td data-label="Lead pieces">${esc(accText(a.pieces))}</td>
+        <td data-label="Core formats">${esc(accText(a.formats))}</td>
+      </tr>`;
+    }).join('');
+    const cards = ACCOUNTS.map(a => {
+      const p = a.persona || {};
+      const name = accText(p.persona), age = accText(p.age), role = accText(p.role), headline = accText(p.headline);
+      const fields = ACC_FIELDS.filter(([k]) => accText(p[k])).map(([k, label, cls]) => `<div><dt>${esc(label)}</dt><dd${cls ? ` class="${cls}"` : ''}>${esc(accText(p[k]))}</dd></div>`).join('');
+      return `<article class="acc-persona">
+        <div class="acc-persona-head">${accImg(a, 'portrait')}<div>
+          <span class="acc-sub">${esc(accText(a.account))}</span>
+          ${name ? `<h3>${esc(name + (age ? ', ' + age : ''))}</h3>` : ''}
+          ${role ? `<p class="acc-role">${esc(role)}</p>` : ''}
+          ${headline ? `<p class="acc-headline">${esc(headline)}</p>` : ''}
+        </div></div>
+        ${fields ? `<dl class="acc-fields">${fields}</dl>` : ''}
+      </article>`;
+    }).join('');
+    return `<p class="acc-intro">Who each account is for, the job it does for them and what it posts. Each account owns one audience, one energy level and its own pieces, so the same hook never reaches the same people twice.</p>
+      <div class="acc-table-wrap"><table class="acc-table">
+        <thead><tr><th scope="col">Persona</th><th scope="col">Account</th><th scope="col">Who it’s for</th><th scope="col">Job, in their words</th><th scope="col">Energy</th><th scope="col">Lead pieces</th><th scope="col">Core formats</th></tr></thead>
+        <tbody>${rows}</tbody>
+      </table></div>
+      <h2 class="acc-h2">Personas</h2>
+      <div class="acc-personas">${cards}</div>
+      <p class="acc-foot">Images are for internal planning only: Unsplash stock photos of real people, plus a supplied painting for the violinist. Don’t use them on TikTok or as profile pictures. Handles marked TBC are suggestions.</p>`;
   }
 
   // ── Hook library ─────────────────────────────────────────────────────
@@ -888,7 +996,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
   // Re-check once a minute so a waiting request turns stale without a reload (skipped while typing or on the hook library)
   setInterval(() => {
     const a = document.activeElement;
-    if (state.view === 'hooks' || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
+    if (state.view === 'hooks' || state.view === 'accounts' || (a && /^(INPUT|TEXTAREA|SELECT)$/.test(a.tagName))) return;
     const waiting = state.posts.some(p => Object.values(p.reimagine || {}).some(r => r?.status === 'queued' || r?.status === 'working')) || ['queued', 'working'].includes(state.analysis?.status);
     if (waiting) render();
   }, 60000);
