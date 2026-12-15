@@ -260,6 +260,10 @@ Status field: `posts/<id>.reimagine.caption`.
       (one word, lowercase, no spaces or punctuation)
     Never `#fyp`, `#foryou`, `#viral`, `#777`, `#lucky` or other filler: in the
     hook library they made no difference to views, & they don't fit the voice.
+  - **Student persona (charlie.studytok, or any post whose `persona` is the
+    student):** always add `#studytok #studytips #studyhacks` after the five
+    tags above, in that order, so these posts end with eight hashtags
+    (Charlie, 8 Dec). This is the one exception to "exactly five".
 - Keep `cover` and `title` exactly as saved when `locked.cover` / `locked.title`
   is true.
 - For "Reimagine caption", take a different angle from the current caption.
@@ -441,6 +445,26 @@ error, src, poster, seconds, slides, doneAt }`.
 
 The text is burned into the video (Charlie asked for this for videos, 27 Nov);
 photo posts still keep their text off the images.
+
+### Animated & motion videos (HyperFrames)
+
+For anything beyond a slide crossfade, such as an animated scene, a music player
+overlay, an audio visualiser, kinetic text or camera moves, use the HyperFrames
+skills in `.claude/skills/` (HeyGen's open-source HTML-to-video framework,
+Apache-2.0, added 15 Dec at Charlie's request). Read `/hyperframes` first, then
+`/hyperframes-registry` before hand-building a named effect.
+`content-engine/scripts/make_scene_video.py` (the P-112 Morning Mood scene) is
+the older Python fallback.
+- Run the CLI as `node .claude/skills/hyperframes/scripts/plugin-cli.mjs
+  <command>` from the video's own folder in the scratchpad, never from the repo.
+- Skip the skill's "usage note" beacon unless Charlie says yes to it. Don't
+  sign in, share or render in HeyGen's cloud; render locally.
+- The final MP4 still needs the phone-style settings above (re-encode with
+  ffmpeg if the render differs) & must stay under 16 MB for the page and 20 MB
+  for Telegram.
+- Same rules as slides: never AI-generate the app interface, no station logos,
+  no performer names, no made-up stats; the track named in the player must be
+  the sound Charlie picks in TikTok.
 
 ## Approve 2
 
