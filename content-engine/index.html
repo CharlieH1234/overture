@@ -729,6 +729,29 @@ button.step:disabled { opacity: 0.35; cursor: default; }
     finally { delete state.busy[hookId]; render(); }
   }
 
+  // Posted → Duplicate: a fresh copy in Ideas (next free slot) with the same hook, photos, slide text, caption & style,
+  // for the operator to edit into a new, similar version. Nothing from the old post's scheduling, Postiz upload or stats is copied.
+  async function duplicatePost(srcId, el) {
+    const p = state.posts.find(x => x.id === srcId), slot = nextFreeSlot(); if (!p || !slot || !db) return;
+    const num = state.posts.reduce((m, x) => Math.max(m, x.num || 0), 0) + 1;
+    const ref = 'P-' + String(num).padStart(3, '0');
+    const now = new Date().toISOString();
+    const clone = v => v == null ? v : JSON.parse(JSON.stringify(v));
+    state.busy[srcId] = true; if (el) el.disabled = true;
+    try {
+      await db.doc('posts/' + slot.id).set({ id: slot.id, date: slot.date, day: slot.day, time: slot.time, num, ref,
+        hookId: p.hookId || null, newHook: clone(p.newHook) || null, ...(p.account ? { account: p.account } : {}), persona: p.persona || '',
+        cover: p.cover || '', title: p.title || '', caption: p.caption || '', subject: p.subject || '', style: clone(p.style) || null,
+        notes: `Duplicate of ${p.ref || p.id}, made ${fmtDay(now.slice(0, 10))} to edit into a new, similar version.` + (p.notes ? ' · ' + p.notes : ''),
+        slides: [...(p.slides || [])], overlays: (p.overlays || []).map(o => ({ ...o })), slidePrompts: clone(p.slidePrompts) || null, imageNote: p.imageNote || '',
+        pinterest: [...(p.pinterest || [])], locked: clone(p.locked) || {}, postizMedia: [], stage: 'idea',
+        blocker: (p.slides || []).length ? '' : 'Slides not built yet', duplicateOf: p.id, createdAt: now, reimagine: {} });
+      state.view = 'ideas'; try { localStorage.setItem('oce-view', state.view); } catch (e) {}
+      toast(`${ref} added to Ideas for ${fmtDay(slot.date)} ${slot.time}: a copy of ${p.ref || p.id} to edit`);
+    } catch (e) { toast('Could not duplicate: ' + (e?.message || e?.code)); }
+    finally { delete state.busy[srcId]; render(); }
+  }
+
   // "What's possible" (original post) vs "What we did" (our post), same rows so they read across
   const METRICS = [['views', 'Views'], ['likes', 'Likes'], ['saves', 'Saves'], ['shares', 'Shares'], ['comments', 'Comments']];
   const fmtN = n => n == null ? '—' : n >= 1e6 ? (n / 1e6).toFixed(n >= 1e7 ? 0 : 1).replace(/\.0$/, '') + 'M' : n >= 1e3 ? (n / 1e3).toFixed(n >= 1e5 ? 0 : 1).replace(/\.0$/, '') + 'K' : String(n);
@@ -1213,7 +1236,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
           <div class="result good">Posted${s.channel ? ` · ${esc(s.channel)}` : ''}${chanOf(p)?.handle ? ` (${esc(chanOf(p).handle)})` : ''}${s.previewUrl ? ` · <a href="${esc(s.previewUrl)}" target="_blank" rel="noopener">open in Postiz</a>` : ''}</div>
           ${viewsBlock(p)}
         </div>
-        <div class="actions"><button class="btn primary" type="button" data-check-views="${esc(p.id)}" ${state.canWrite && !isBusy(p.stats) ? '' : 'disabled'}>${isBusy(p.stats) ? 'Checking views…' : 'Check views'}</button><button class="btn" type="button" data-tt="${esc(p.id)}">Preview on TikTok</button><button class="btn link" type="button" data-unpost="${esc(p.id)}" ${state.canWrite ? '' : 'disabled'}>Back to scheduled</button></div>
+        <div class="actions"><button class="btn primary" type="button" data-check-views="${esc(p.id)}" ${state.canWrite && !isBusy(p.stats) ? '' : 'disabled'}>${isBusy(p.stats) ? 'Checking views…' : 'Check views'}</button><button class="btn" type="button" data-tt="${esc(p.id)}">Preview on TikTok</button><button class="btn" type="button" data-duplicate="${esc(p.id)}" ${state.canWrite && !state.busy[p.id] ? '' : 'disabled'} title="Copies this post into Ideas, in the next free slot, so you can edit it into a new, similar version">Duplicate</button><button class="btn link" type="button" data-unpost="${esc(p.id)}" ${state.canWrite ? '' : 'disabled'}>Back to scheduled</button></div>
       </article>`;
     }).join('')}</div>`;
   }
@@ -1393,6 +1416,7 @@ button.step:disabled { opacity: 0.35; cursor: default; }
       toast((await pinged) ? 'Queued: Claude will check the views' : 'Queued. Claude was not notified automatically, so tell Claude "views ' + p.ref + '"');
     }
     else if (t.dataset.posted) { await patchPost(t.dataset.posted, { stage: 'posted', postedAt: new Date().toISOString() }); toast('Moved to Posted'); }
+    else if (t.dataset.duplicate) await duplicatePost(t.dataset.duplicate, t);
     else if (t.dataset.unpost) { await patchPost(t.dataset.unpost, { stage: 'scheduled', postedAt: null }); toast('Moved back to Scheduled'); }
     else if (t.dataset.createCaption) {
       const p = state.posts.find(x => x.id === t.dataset.createCaption);
